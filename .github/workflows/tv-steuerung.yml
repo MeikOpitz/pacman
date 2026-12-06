@@ -20,6 +20,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.14.3"
+      - name: Gleichbleibender Signatur-Schlüssel (damit Updates ohne Neuinstallation gehen)
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: tv-steuerung-debug-keystore-v1
       - name: Signatur-Schlüssel bereitstellen
         env:
           KEYSTORE_B64: ${{ secrets.TV_KEYSTORE_B64 }}

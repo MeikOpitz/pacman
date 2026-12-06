@@ -45,6 +45,7 @@ class Store(context: Context) {
     val hasDevice get() = deviceMac.isNotBlank()
 
     fun box() = FritzBox(host.trim(), user.trim(), password)
+    fun blockList() = BlockList(host.trim(), user.trim(), password)
 
     fun logout() = prefs.edit().clear().apply()
 }

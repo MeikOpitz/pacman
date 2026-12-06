@@ -43,6 +43,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -430,16 +432,93 @@ private fun MainScreen(store: Store, onSettings: () -> Unit, onLogout: () -> Uni
             }
         }
         Spacer(Modifier.height(16.dp))
-        Card {
-            Column {
-                Text("Streaming-Dienste", fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = Palette.Ink)
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    "Netflix, Prime Video & Co. einzeln schalten – kommt im nächsten Update.",
-                    fontSize = 14.sp, color = Palette.InkSoft,
-                )
-            }
-        }
+        ServicesCard(store)
         Spacer(Modifier.height(24.dp))
+    }
+}
+
+// ---------------------------------------------------------------- Streaming-Dienste
+
+@Composable
+private fun ServicesCard(store: Store) {
+    val scope = rememberCoroutineScope()
+    var blocked by remember { mutableStateOf<Set<String>?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    fun load() {
+        busy = true; error = null
+        scope.launch {
+            val r = withContext(Dispatchers.IO) { runCatching { store.blockList().blockedServices() } }
+            busy = false
+            r.onSuccess { blocked = it }.onFailure { error = it.message }
+        }
+    }
+
+    fun toggle(id: String, block: Boolean) {
+        val current = blocked ?: return
+        val next = if (block) current + id else current - id
+        blocked = next
+        busy = true; error = null
+        scope.launch {
+            val r = withContext(Dispatchers.IO) {
+                runCatching {
+                    val list = store.blockList()
+                    list.setBlocked(next)
+                    list.blockedServices()
+                }
+            }
+            busy = false
+            r.onSuccess { blocked = it }.onFailure { error = it.message; blocked = current }
+        }
+    }
+
+    LifecycleResumeEffect(Unit) {
+        load()
+        onPauseOrDispose { }
+    }
+
+    Card {
+        Column {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Streaming-Dienste", fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = Palette.Ink, modifier = Modifier.weight(1f))
+                if (busy) CircularProgressIndicator(color = Palette.Gold, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+            }
+            Spacer(Modifier.height(4.dp))
+            Text("Schalter aus = Dienst gesperrt", fontSize = 13.sp, color = Palette.InkSoft)
+            Spacer(Modifier.height(8.dp))
+            val current = blocked
+            SERVICES.forEach { s ->
+                val allowed = current != null && s.id !in current
+                Row(
+                    Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(s.name, fontSize = 17.sp, color = Palette.Ink, fontWeight = FontWeight.Medium)
+                        Text(
+                            when { current == null -> "…"; allowed -> "erlaubt"; else -> "gesperrt" },
+                            fontSize = 13.sp, color = if (allowed) Palette.Sage else Palette.RoseDeep,
+                        )
+                    }
+                    Switch(
+                        checked = allowed,
+                        enabled = current != null && !busy,
+                        onCheckedChange = { on -> toggle(s.id, block = !on) },
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = Color.White, checkedTrackColor = Palette.Sage,
+                            uncheckedThumbColor = Color.White, uncheckedTrackColor = Palette.Rose,
+                            uncheckedBorderColor = Palette.Rose,
+                        ),
+                    )
+                }
+            }
+            ErrorText(error)
+            Spacer(Modifier.height(6.dp))
+            Text(
+                "Wirkt nur, wenn der Fernseher in der FRITZ!Box ein Zugangsprofil mit aktiver Sperrliste hat. Ein laufender Film kann noch ein paar Minuten weiterlaufen.",
+                fontSize = 12.sp, color = Palette.InkSoft,
+            )
+        }
     }
 }
