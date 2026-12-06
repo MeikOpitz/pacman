@@ -14,9 +14,12 @@ Android-App, die über die FRITZ!Box 7490 den Internetzugang des Fernsehers steu
 - Heimnetz › Netzwerk › Netzwerkeinstellungen: „Zugriff für Anwendungen zulassen“ ist aktiv
 - Jede Person hat ein eigenes FRITZ!Box-Benutzerkonto
 
-## Nächste Phase: Schalter pro Dienst
-Die FRITZ!Box hat nur **eine** Sperrliste für alle Profile. Pro-Dienst-Schalter müssen diese Liste bearbeiten, und das geht nur über die inoffizielle Schnittstelle (`data.lua`). Das Umschalten von Profilen ist von der Community belegt (`profile:landeviceX=filtprofY`, `oldpage=/internet/kids_userlist.lua`). Der Weg zum Bearbeiten der Sperrliste muss erst an der echten Box ermittelt werden.
+## Phase 2: Schalter pro Dienst
+- Netflix, Prime Video, YouTube, Disney+ (Domain-Listen in `Services.kt`)
+- Die App schreibt die komplette Sperrliste der FRITZ!Box (`data.lua`, `page=kids_blacklist`, `listtype=black`, `urllist`, `apply`). Eigene Einträge in der Sperrliste werden dabei überschrieben.
+- Login an der Weboberfläche über `login_sid.lua?version=2` (PBKDF2, MD5 als Rückfall)
+- Einmalig von Hand: In der FRITZ!Box ein Zugangsprofil „TV-Filter“ mit „Internetseiten filtern › Sperrliste“ anlegen und dem Fernseher zuweisen
 
 ## Bekannte Grenzen
-- Alle Builds sind mit dem Standard-Debug-Schlüssel signiert. Vor einem Update muss deshalb die alte Version deinstalliert werden. Lösung: Signatur-Schlüssel als Repo-Secret hinterlegen (`TV_KEYSTORE_B64`, `TV_KEYSTORE_PASSWORD`); der Workflow nutzt ihn dann automatisch.
+- Ab Build 4 bleibt der Signatur-Schlüssel per Actions-Cache gleich, Updates lassen sich also drüberinstallieren. Wird der Cache nicht genutzt, verwirft GitHub ihn nach 7 Tagen; dann muss einmal neu installiert werden. Lösung: Signatur-Schlüssel als Repo-Secret hinterlegen (`TV_KEYSTORE_B64`, `TV_KEYSTORE_PASSWORD`); der Workflow nutzt ihn dann automatisch.
 - Das Repository ist öffentlich, der Code also sichtbar. Im Code stehen keine Zugangsdaten.
