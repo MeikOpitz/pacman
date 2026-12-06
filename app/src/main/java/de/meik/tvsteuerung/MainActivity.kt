@@ -183,6 +183,14 @@ private fun LoginScreen(store: Store, onDone: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
+    var users by remember { mutableStateOf<List<String>>(emptyList()) }
+
+    LaunchedEffect(host) {
+        delay(300)
+        val r = withContext(Dispatchers.IO) { runCatching { BlockList(host.trim(), "", "").users() } }
+        users = r.getOrDefault(emptyList())
+        if (users.isNotEmpty() && user !in users) user = users.first()
+    }
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -195,7 +203,26 @@ private fun LoginScreen(store: Store, onDone: () -> Unit) {
         Spacer(Modifier.height(24.dp))
         Card {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                field("Benutzername", user) { user = it }
+                if (users.isNotEmpty()) {
+                    Text("Benutzer", fontSize = 13.sp, color = Palette.InkSoft)
+                    users.forEach { u ->
+                        val selected = u == user
+                        Row(
+                            Modifier.fillMaxWidth()
+                                .background(if (selected) Palette.Blush else Color.White, RoundedCornerShape(16.dp))
+                                .border(1.dp, if (selected) Palette.Gold else Palette.Rose.copy(alpha = 0.6f), RoundedCornerShape(16.dp))
+                                .clickable { user = u }
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Box(Modifier.size(10.dp).background(if (selected) Palette.Gold else Palette.Rose, CircleShape))
+                            Spacer(Modifier.width(12.dp))
+                            Text(u, fontSize = 17.sp, color = Palette.Ink, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
+                        }
+                    }
+                } else {
+                    field("Benutzername", user) { user = it }
+                }
                 field("Passwort", pass, password = true) { pass = it }
                 field("FRITZ!Box-Adresse", host) { host = it }
             }
@@ -217,7 +244,7 @@ private fun LoginScreen(store: Store, onDone: () -> Unit) {
         }
         Spacer(Modifier.height(16.dp))
         Text(
-            "Tipp: Den Benutzernamen findest du in der FRITZ!Box unter System › FRITZ!Box-Benutzer.",
+            "Benutzer verwaltest du in der FRITZ!Box unter System › FRITZ!Box-Benutzer.",
             fontSize = 13.sp, color = Palette.InkSoft, textAlign = TextAlign.Center,
         )
     }

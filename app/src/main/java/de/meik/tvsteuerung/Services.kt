@@ -94,6 +94,14 @@ class BlockList(private val host: String, private val user: String, private val 
         return sid
     }
 
+    /** Benutzernamen der FRITZ!Box (stehen ohne Anmeldung in login_sid.lua); der zuletzt genutzte zuerst. */
+    fun users(): List<String> {
+        val xml = get("/login_sid.lua?version=2")
+        return Regex("<User([^>]*)>(.*?)</User>").findAll(xml)
+            .sortedByDescending { it.groupValues[1].contains("last=\"1\"") }
+            .map { it.groupValues[2].trim() }.filter { it.isNotBlank() }.distinct().toList()
+    }
+
     private fun pbkdf2Response(challenge: String): String {
         val p = challenge.split("$")
         val iter1 = p[1].toInt(); val salt1 = hex(p[2]); val iter2 = p[3].toInt(); val salt2 = p[4]
