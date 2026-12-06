@@ -5,6 +5,9 @@ on:
     branches: [tv-steuerung]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -35,3 +38,11 @@ jobs:
         with:
           name: TV-Steuerung
           path: TV-Steuerung.apk
+      - name: Als Download veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete tv-app -R "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create tv-app TV-Steuerung.apk -R "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "TV-Steuerung" \
+            --notes "Neueste Version der TV-Steuerung (Build ${{ github.run_number }}). Auf dem Handy herunterladen und installieren."
