@@ -23,3 +23,22 @@ Android-App, die über die FRITZ!Box 7490 den Internetzugang des Fernsehers steu
 ## Bekannte Grenzen
 - Ab Build 4 bleibt der Signatur-Schlüssel per Actions-Cache gleich, Updates lassen sich also drüberinstallieren. Wird der Cache nicht genutzt, verwirft GitHub ihn nach 7 Tagen; dann muss einmal neu installiert werden. Lösung: Signatur-Schlüssel als Repo-Secret hinterlegen (`TV_KEYSTORE_B64`, `TV_KEYSTORE_PASSWORD`); der Workflow nutzt ihn dann automatisch.
 - Das Repository ist öffentlich, der Code also sichtbar. Im Code stehen keine Zugangsdaten.
+
+## Rückblick (6.12.2026)
+**Ergebnis:** Login mit Benutzerauswahl, Internet an/aus, Timer und Schalter pro Dienst laufen an der FRITZ!Box 7490. Die Sperrliste wird korrekt geschrieben und wirkt am Fernseher (Prime-Test erfolgreich).
+
+**Gut gelaufen**
+- Internet an/aus über die offizielle Schnittstelle TR-064: lief beim ersten Versuch
+- Sperrliste über `data.lua` (`page=kids_blacklist`) funktioniert auch auf der 7490
+- Build und Download über GitHub Actions + Release-Link: kein Android Studio nötig
+
+**Gelernt**
+- `login_sid.lua` liefert `<Users><User last="1">…</User>`; ein Regex auf `<User` erwischt auch `<Users>` (Bug in Build 5, behoben in Build 6). Immer auf ein Leerzeichen bzw. `>` direkt nach dem Tag-Namen prüfen.
+- Ein Debug-Schlüssel, der bei jedem Build neu entsteht, erzwingt Neuinstallationen. Den Schlüssel per Actions-Cache festhalten.
+- Eine Sperre greift erst beim nächsten Verbindungsaufbau: App am Fernseher neu starten.
+- Ohne Zugangsprofil mit aktiver Sperrliste am Fernseher bewirken die Dienst-Schalter nichts.
+
+**Offene Ideen**
+- Timer auch pro Dienst („Netflix in 30 Minuten aus“)
+- Eigene Domains der App in der Sperrliste markieren, damit fremde Einträge erhalten bleiben
+- Widget für den Startbildschirm
