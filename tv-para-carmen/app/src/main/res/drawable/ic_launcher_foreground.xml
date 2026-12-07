@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Weißer Fernseher mit Antennen und pinkem Herz im Bildschirm (108dp Adaptive-Icon-Raster) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Antennen -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M46,38 L38,28 M62,38 L70,28" />
+    <!-- Gehäuse -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,38 L74,38 Q80,38 80,44 L80,70 Q80,76 74,76 L34,76 Q28,76 28,70 L28,44 Q28,38 34,38 Z" />
+    <!-- Bildschirm -->
+    <path
+        android:fillColor="#FFE4EF"
+        android:pathData="M37,43 L71,43 Q75,43 75,47 L75,67 Q75,71 71,71 L37,71 Q33,71 33,67 L33,47 Q33,43 37,43 Z" />
+    <!-- Herz -->
+    <path
+        android:fillColor="#E91E63"
+        android:pathData="M54,66 C46,60 44,56 44,52.5 C44,49.5 46.5,47.5 49,47.5 C51,47.5 53,48.7 54,50.5 C55,48.7 57,47.5 59,47.5 C61.5,47.5 64,49.5 64,52.5 C64,56 62,60 54,66 Z" />
+    <!-- Füßchen -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,76 L44,82 L47,82 L45,76 Z M68,76 L64,82 L61,82 L63,76 Z" />
+</vector>
