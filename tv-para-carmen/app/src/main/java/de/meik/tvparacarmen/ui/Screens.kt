@@ -188,7 +188,7 @@ private fun Header(loading: Boolean, onRefresh: () -> Unit) {
             .padding(start = 20.dp, end = 8.dp, top = 10.dp, bottom = 16.dp)
     ) {
         Column(Modifier.align(Alignment.CenterStart)) {
-            Text("TV para Carmen 💖", color = Color.White, style = MaterialTheme.typography.headlineSmall)
+            Text("TV para mi amor 💖", color = Color.White, style = MaterialTheme.typography.headlineSmall)
             Text("Toda la tele de España, en tu mano ✨", color = Color.White.copy(alpha = 0.9f), fontSize = 13.sp)
         }
         Box(Modifier.align(Alignment.CenterEnd)) {
@@ -341,6 +341,7 @@ private fun StatusPill(status: StreamStatus, geoHint: Boolean) {
     val (color, label) = when (status) {
         StreamStatus.OK -> CarmenColors.Ok to "Funciona"
         StreamStatus.BLOCKED -> CarmenColors.Blocked to "Solo en España"
+        StreamStatus.WEB_ONLY -> CarmenColors.Amber to "Solo en su web"
         StreamStatus.CHECKING -> CarmenColors.Unknown to "Comprobando…"
         StreamStatus.UNKNOWN -> CarmenColors.Unknown to (if (geoHint) "¿Solo España?" else "Sin comprobar")
     }
@@ -616,8 +617,14 @@ private fun ChannelSheet(
                 ) {
                     Icon(Icons.Filled.PlayArrow, null)
                     Spacer(Modifier.width(6.dp))
-                    Text(if (channel.playableUrls.isEmpty()) "Ver en la web / YouTube" else "¡Ver ahora!", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                    Text(if (channel.isWebOnly) "Abrir web oficial" else if (channel.playableUrls.isEmpty()) "Ver en YouTube" else "¡Ver ahora!", fontSize = 17.sp, fontWeight = FontWeight.Bold)
                 }
+            }
+            if (channel.isWebOnly) item {
+                Text(
+                    "Este canal no ofrece un directo libre: solo se ve en su web o app oficial, y normalmente solo desde España 😢. La programación y los avisos sí funcionan.",
+                    fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
             if (status == StreamStatus.BLOCKED) item {
                 Text(

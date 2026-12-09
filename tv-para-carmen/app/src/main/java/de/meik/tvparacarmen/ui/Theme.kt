@@ -22,6 +22,7 @@ object CarmenColors {
     val Cream = Color(0xFFFFF6FA)
     val Sun = Color(0xFFFFC23D) // kleiner spanischer Gelb-Akzent
     val Ok = Color(0xFF2EB872)
+    val Amber = Color(0xFFC77700)
     val Blocked = Color(0xFFE5484D)
     val Unknown = Color(0xFFB9A3AE)
 

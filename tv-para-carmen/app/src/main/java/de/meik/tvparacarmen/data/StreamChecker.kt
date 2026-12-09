@@ -15,7 +15,7 @@ object StreamChecker {
         val urls = channel.playableUrls
         if (urls.isEmpty()) {
             // Nur YouTube/Web: können wir nicht vorab prüfen, i. d. R. international verfügbar
-            return@withContext if (channel.youtubeUrl != null) StreamStatus.OK else StreamStatus.UNKNOWN
+            return@withContext if (channel.youtubeUrl != null) StreamStatus.OK else StreamStatus.WEB_ONLY
         }
         for (url in urls) {
             if (probe(url, channel.referer)) return@withContext StreamStatus.OK
