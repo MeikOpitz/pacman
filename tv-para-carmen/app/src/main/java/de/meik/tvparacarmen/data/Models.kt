@@ -28,9 +28,12 @@ data class Channel(
         get() = options.filter { it.format == "m3u8" || it.format == "stream" }.map { it.url }
 
     val youtubeUrl: String? get() = options.firstOrNull { it.format == "youtube" }?.url
+
+    /** Kein freier Stream in der Liste – nur über die offizielle Seite/App des Senders (z. B. Antena 3, Telecinco) */
+    val isWebOnly: Boolean get() = playableUrls.isEmpty() && youtubeUrl == null
 }
 
-enum class StreamStatus { UNKNOWN, CHECKING, OK, BLOCKED }
+enum class StreamStatus { UNKNOWN, CHECKING, OK, BLOCKED, WEB_ONLY }
 
 data class Programme(
     val epgId: String,

@@ -115,7 +115,7 @@ class ReminderReceiver : BroadcastReceiver() {
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("💖 ¡Carmen, tu programa empieza!")
+            .setContentTitle("💖 ¡Mi amor, tu programa empieza!")
             .setContentText("${r.title} · ${r.channelName} · $time")
             .setStyle(NotificationCompat.BigTextStyle().bigText("${r.title}\n${r.channelName} a las $time\nToca para verlo 📺"))
             .setColor(0xFFE91E63.toInt())

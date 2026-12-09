@@ -1,4 +1,4 @@
-# TV para Carmen 💖
+# TV para mi amor 💖
 
 Private Android-App: alle spanischen TV-Sender (national + regional) an einem Ort, mit Programmführer und Erinnerungen.
 
@@ -16,7 +16,7 @@ Updates: neue APK über die alte installieren, Favoriten und Erinnerungen bleibe
 | Bereich | Was |
 |---|---|
 | **Canales** | Alle spanischen Sender mit Logo, Suche, Filter nach Bereich (Generalistas, Informativos, Deportivos, Infantiles, Regionen …) |
-| **Ampel** | 🟢 *Funciona* / 🔴 *Solo en España* – direkt vom Handy geprüft (echte IP). Der Player korrigiert den Status beim Abspielen. Filter „🟢 Funcionan“. |
+| **Ampel** | 🟢 *Funciona* / 🔴 *Solo en España* / 🟠 *Solo en su web* (z. B. Antena 3, Telecinco: kein freier Stream, nur offizielle Seite – Programm & Erinnerungen gehen trotzdem) – direkt vom Handy geprüft (echte IP). Der Player korrigiert den Status beim Abspielen. Filter „🟢 Funcionan“. |
 | **Programación** | Was läuft jetzt / in den nächsten Stunden / heute Abend / morgen, Filter nach Genre (Cine, Series, Noticias …), Suche nach Sendungstitel |
 | **Avisos** | 🔔 an einer Sendung → Benachrichtigung 5 Minuten vorher, Tippen öffnet direkt den Sender |
 | **Favoritos** | ❤️ an einem Sender |
@@ -34,7 +34,7 @@ Kotlin · Jetpack Compose (Material 3) · Media3/ExoPlayer (HLS) · Coil · Gson
 
 Build: GitHub Actions (`.github/workflows/tv-para-carmen.yml`) – Tests + APK bei jedem Push; auf `main` wird das Release `tv-para-carmen-latest` aktualisiert.
 
-## Test-Checkliste (auf Carmens Handy)
+## Test-Checkliste (auf ihrem Handy)
 
 - [ ] App startet, Senderliste mit Logos erscheint
 - [ ] Nach ~1 Min: Ampeln gesetzt – wie viele 🟢?

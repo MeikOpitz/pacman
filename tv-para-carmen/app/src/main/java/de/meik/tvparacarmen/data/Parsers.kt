@@ -35,7 +35,7 @@ object ChannelParser {
                             res = oo.str("res"),
                         )
                     }
-                    if (options.isEmpty()) continue
+                    if (options.isEmpty() && cho.str("web") == null) continue
                     result[name] = Channel(
                         name = name,
                         ambit = ambit,

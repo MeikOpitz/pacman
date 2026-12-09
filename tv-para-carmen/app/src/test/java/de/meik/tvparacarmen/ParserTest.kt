@@ -30,7 +30,9 @@ class ParserTest {
             {"name": "Canal YT", "web": null, "logo": null, "epg_id": null,
              "options": [{"format": "youtube", "url": "https://youtube.com/x", "geo2": null}],
              "extra_info": []},
-            {"name": "Sin stream", "options": [], "extra_info": []}
+            {"name": "Sin stream", "options": [], "extra_info": []},
+            {"name": "Antena 3", "web": "https://www.atresplayer.com/directos/antena3/", "logo": "https://x/a3.png",
+             "epg_id": "Antena3.TV", "options": [], "extra_info": ["EXTA", "GEO"]}
           ]},
           {"name": "Informativos", "channels": [
             {"name": "La 1", "options": [{"format": "m3u8", "url": "https://dup"}]},
@@ -48,7 +50,7 @@ class ParserTest {
     @Test
     fun parsesOnlySpainAndDedupes() {
         val channels = ChannelParser.parse(StringReader(channelsJson))
-        assertEquals(listOf("La 1", "Canal YT", "ETB Kirolak"), channels.map { it.name })
+        assertEquals(listOf("La 1", "Canal YT", "Antena 3", "ETB Kirolak"), channels.map { it.name })
     }
 
     @Test
@@ -69,6 +71,14 @@ class ParserTest {
         assertEquals("https://youtube.com/x", yt.youtubeUrl)
         assertNull(yt.logo)
         assertEquals("https://kirolakeitb.eus/", list.first { it.name == "ETB Kirolak" }.referer)
+    }
+
+    @Test
+    fun webOnlyChannelIsKept() {
+        val a3 = ChannelParser.parse(StringReader(channelsJson)).first { it.name == "Antena 3" }
+        assertTrue(a3.isWebOnly)
+        assertEquals("Antena3.TV", a3.epgId)
+        assertFalse(ChannelParser.parse(StringReader(channelsJson)).first().isWebOnly)
     }
 
     private val epgJson = """

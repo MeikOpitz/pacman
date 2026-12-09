@@ -34,3 +34,9 @@ Rollen geklärt → Plan → Freigabe durch Meik → Umsetzung → Tests (CI) �
 2. Chromecast, um vom Handy auf den Fernseher zu streamen
 3. Mehrere Erinnerungs-Vorläufe (5 / 15 / 30 Min)
 4. Minify/R8 für eine kleinere APK
+
+## Update 09.12.2026 – „TV para mi amor“
+- App umbenannt (Anzeige-Name, Kopfzeile, Benachrichtigung). Paket-ID bleibt gleich → Update installiert sich über die alte Version, Favoriten/Erinnerungen bleiben.
+- Antena 3, Telecinco, Cuatro, laSexta fehlten: In TDTChannels haben sie **keine freien Streams** (leeres `options`, Tag `EXTA` = nur extern auf der Senderseite). Der Parser hat sie verworfen.
+- Lösung: Sender mit offizieller Webseite bleiben in der Liste, Status 🟠 „Solo en su web“, Button öffnet die offizielle Seite (Atresplayer / Mediaset Infinity). Programmführer und Erinnerungen funktionieren für sie.
+- Learning: „fehlt in der App“ ≠ „fehlt in der Quelle“ – beim Parsen nichts stillschweigend wegwerfen, sondern sichtbar kennzeichnen.
