@@ -1,0 +1,16 @@
+60 Bedeutung 71 90746 18351
+60 Fantasietext 38 151 78
+60 Voynich 4 902 432
+60 Zusatz 6 54302 18406
+600 Bedeutung 71 9042 97
+600 Fantasietext 0 0 0
+600 Voynich 4 88 34
+600 Zusatz 6 5428 1058
+3000 Bedeutung 55 1780 4
+3000 Fantasietext 0 0 0
+3000 Voynich 4 16 7
+3000 Zusatz 6 1085 210
+6000 Bedeutung 45 874 0
+6000 Fantasietext 0 0 0
+6000 Voynich 4 8 4
+6000 Zusatz 6 542 107

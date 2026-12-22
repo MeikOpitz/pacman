@@ -1,0 +1,23 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Die Lücke vor dem zweiten Wort</title>
+<style>body{background:#faf7ed;color:#173b39;font:17px/1.53 system-ui;margin:5% auto;padding:0 5%;max-width:970px}h1{font: bold clamp(35px,6vw,63px)/1.07 Georgia;max-width:790px;margin:20px 0}small{letter-spacing:2px;font-weight:bold}button,select{font:inherit;padding:8px 13px;border:1px solid #78918b;border-radius:6px;color:inherit;background:white;margin:3px;max-width:98%}button.active{background:#174a47;color:white}section{background:white;border:1px solid #dad8c9;padding:16px;border-radius:14px;margin:20px 0}canvas{width:100%;height:265px}strong{color:#aa461a}footer{font-size:14px}p{max-width:800px}#status{min-height:60px}</style>
+<small>MS 408 &nbsp; / &nbsp; TEXTVERGLEICH</small><h1>Wie oft kommt dasselbe Wort gleich noch einmal?</h1>
+<p>Der Wert zeigt, um wie viele Prozentpunkte identische Formen direkt nebeneinander häufiger oder seltener sind als im mittleren Vergleich bei Abstand 2 bis 5. Links von null sind direkte Wiederholungen seltener.</p>
+<div id="knopf"></div>
+<section><div id="status"></div><canvas id="graf"></canvas><footer>Ein Punkt pro Ausschnitt. Die Skala endet bei −3 und +1 Prozentpunkten. Extremwerte liegen am Rand. Die Höhe dient nur der Lesbarkeit. Die Voynich-Gruppe umfasst zwei Umschriften desselben Buchs.</footer></section>
+<b>Eine Quelle untersuchen</b><br><select id="liste"></select><p id="details"></p>
+<footer>Grundlage sind vollständige 60er-Blöcke. Längere Ausschnitte mitteln aufeinanderfolgende Blöcke innerhalb einer Quelle. Bei Voynich entfällt der Rest jeder Seite. Zusatz zeigt drei Bibeltexte in jeweils zwei Behandlungen von Bindestrichen. Fantasietexte werden einzeln ausgewertet und sind für große Ausschnitte zu kurz. Die Stichproben sind unterschiedlich lang und nicht unabhängig. Der Vergleich misst Wiederholungen, keine Wahrscheinlichkeit für Bedeutung.</footer>
+<script>
+const data=DATEN,groups=['Bedeutung','Fantasietext','Voynich','Zusatz'],colors=['#356f78','#96703c','#cb5125','#66528e'];let n=6000;
+const fmt=x=>x.toLocaleString('de-DE',{maximumFractionDigits:3});
+function show(){let r=data[liste.value];if(!r)return;details.textContent=r.name+' · '+r.x.length+' Ausschnitte · Mittel '+fmt(r.x.reduce((a,b)=>a+b)/r.x.length)+' · Bereich '+fmt(Math.min(...r.x))+' bis '+fmt(Math.max(...r.x))+' Prozentpunkte.'}
+function draw(){
+let a=data.filter(r=>r.n===n),w=graf.clientWidth;graf.width=w*2;graf.height=530;let c=graf.getContext('2d');c.scale(2,2);c.font='13px system-ui';let X=x=>12+(Math.max(-3,Math.min(x,1))+3)*(w-26)/4;
+for(let i=-3;i<=1;i++){c.fillStyle=i?'#dddcd5':'#253c37';c.fillRect(X(i),4,1,234);c.fillStyle='#253c37';c.fillText(String(i),X(i)-6,257)}
+groups.forEach((g,i)=>{let l=a.filter(r=>r.g===g),v=l.flatMap(r=>r.x);c.fillStyle=colors[i];c.fillText(g+' · '+fmt(v.length)+' Ausschnitte',2,17+i*60);c.globalAlpha=v.length>5000?.025:v.length>300?.25:.84;v.forEach((x,j)=>{c.beginPath();c.arc(X(x),38+i*60+10*Math.sin(127.2*j),i===2?4:2.1,0,Math.PI*2);c.fill()});c.globalAlpha=1});
+let v=a.filter(r=>r.g==='Bedeutung').flatMap(r=>r.x);statusBox.textContent='Bei '+fmt(v.filter(x=>x>=0).length)+' von '+fmt(v.length)+' Ausschnitten aus '+a.filter(r=>r.g==='Bedeutung').length+' bedeutungstragenden Texten liegt der Wert bei null oder darüber.';
+}
+const statusBox=document.getElementById('status');
+function setN(k){let prev=liste.selectedOptions[0]?.text;n=k;knopf.replaceChildren();for(let x of [60,600,3000,6000]){let b=document.createElement('button');b.textContent=fmt(x)+' Formen';b.className=x===n?'active':'';b.onclick=()=>setN(x);knopf.append(b)}
+liste.replaceChildren();data.forEach((r,i)=>{if(r.n===n)liste.add(new Option(r.name,i,false,r.name===(prev||'ZLB')))});show();draw()}
+liste.onchange=show;window.onresize=draw;setN(n)
+</script></html>

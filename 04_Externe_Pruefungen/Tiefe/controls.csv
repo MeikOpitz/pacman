@@ -1,0 +1,243 @@
+name,blocks,chunks,above,nonnegative,max
+Conlangs - Esperanto - Literary - NT,1,2642,0.05753217259651779,0.05109765329295988,3.389830508474576
+Conlangs - Esperanto - Literary - NT,10,264,0.0,0.0,-0.4130531651641191
+Conlangs - Esperanto - Literary - NT,50,52,0.0,0.0,-1.210706858533614
+Conlangs - Esperanto - Literary - NT,100,26,0.0,0.0,-1.3196425492028248
+Conlangs - Esperanto - Technical - Voynich Wiki,1,57,0.08771929824561403,0.07017543859649122,1.2484866828087167
+Conlangs - Esperanto - Technical - Voynich Wiki,10,5,0.0,0.0,-1.0717410556570481
+Conlangs - Esperanto - Technical - Voynich Wiki,50,1,0.0,0.0,-1.6054718430287505
+Conlangs - Interlingua - Literary - NT,1,357,0.04201680672268908,0.036414565826330535,14.60533073824778
+Conlangs - Interlingua - Literary - NT,10,35,0.02857142857142857,0.02857142857142857,2.358034509990507
+Conlangs - Interlingua - Literary - NT,50,7,0.0,0.0,-0.955150877965329
+Conlangs - Interlingua - Literary - NT,100,3,0.0,0.0,-1.5543873531392374
+Conlangs - Interlingua - Technical - EU Wiki,1,182,0.02197802197802198,0.02197802197802198,0.8098901915806465
+Conlangs - Interlingua - Technical - EU Wiki,10,18,0.0,0.0,-1.3764608425452345
+Conlangs - Interlingua - Technical - EU Wiki,50,3,0.0,0.0,-2.1285826608921754
+Conlangs - Interlingua - Technical - EU Wiki,100,1,0.0,0.0,-2.164902732896212
+Conlangs - Klingon - Literary - NT - Mark,1,169,0.17751479289940827,0.17159763313609466,1.694915254237288
+Conlangs - Klingon - Literary - NT - Mark,10,16,0.0,0.0,-0.24441175397449041
+Conlangs - Klingon - Literary - NT - Mark,50,3,0.0,0.0,-0.9847470477372966
+Conlangs - Klingon - Literary - NT - Mark,100,1,0.0,0.0,-1.0589506032894784
+Conlangs - Klingon - Technical - Proxima Centauri B Wikia,1,12,0.16666666666666666,0.16666666666666666,0.36346162015207506
+Conlangs - Klingon - Technical - Proxima Centauri B Wikia,10,1,0.0,0.0,-1.2162426898365406
+Conlangs - Lojban - Literary - Alice in Wonderland,1,654,0.11009174311926606,0.09174311926605505,4.630200308166411
+Conlangs - Lojban - Literary - Alice in Wonderland,10,65,0.0,0.0,-0.17405241691977644
+Conlangs - Lojban - Literary - Alice in Wonderland,50,13,0.0,0.0,-1.3614974804180102
+Conlangs - Lojban - Literary - Alice in Wonderland,100,6,0.0,0.0,-1.4215322831346469
+Conlangs - Lojban - Technical - Science News,1,33,0.12121212121212122,0.12121212121212122,0.817452200050096
+Conlangs - Lojban - Technical - Science News,10,3,0.0,0.0,-1.33838876819859
+Conlangs - LOLCat - Literary - NT - Matthew,1,323,0.1393188854489164,0.13312693498452013,4.653711279953244
+Conlangs - LOLCat - Literary - NT - Matthew,10,32,0.0,0.0,-0.21195462488642827
+Conlangs - LOLCat - Literary - NT - Matthew,50,6,0.0,0.0,-1.0099582380050864
+Conlangs - LOLCat - Literary - NT - Matthew,100,3,0.0,0.0,-1.1696212663852394
+Conlangs - Neo-Quenya - Literary - NT,1,2279,0.08117595436594997,0.07722685388328214,2.943401937046005
+Conlangs - Neo-Quenya - Literary - NT,10,227,0.0,0.0,-0.506321825764134
+Conlangs - Neo-Quenya - Literary - NT,50,45,0.0,0.0,-0.9625049586667908
+Conlangs - Neo-Quenya - Literary - NT,100,22,0.0,0.0,-1.117295972916724
+Conlangs - Neo-Quenya - Technical - Europe-Taipei Wikia,1,15,0.06666666666666667,0.06666666666666667,0.3393957737178077
+Conlangs - Neo-Quenya - Technical - Europe-Taipei Wikia,10,1,0.0,0.0,-1.5603085822121319
+Conlangs - Toki Pona - Literary - NT - Sermon on the Mount,1,43,0.16279069767441862,0.16279069767441862,2.48885648250055
+Conlangs - Toki Pona - Literary - NT - Sermon on the Mount,10,4,0.0,0.0,-1.1586357737231343
+Conlangs - Toki Pona - Technical - Turkey-Mexico Wikia,1,24,0.0,0.0,-1.3241764285321453
+Conlangs - Toki Pona - Technical - Turkey-Mexico Wikia,10,2,0.0,0.0,-5.165847795861792
+Conlangs - Volapuk - Literary - NT,1,2222,0.23807380738073808,0.23627362736273627,11.86411739925767
+Conlangs - Volapuk - Literary - NT,10,222,0.02252252252252252,0.02252252252252252,2.777796598184799
+Conlangs - Volapuk - Literary - NT,50,44,0.0,0.0,-0.14839140616271554
+Conlangs - Volapuk - Literary - NT,100,22,0.0,0.0,-0.43970337335155535
+Conlangs - Volapuk - Technical - History Wiki,1,27,0.14814814814814814,0.14814814814814814,1.694915254237288
+Conlangs - Volapuk - Technical - History Wiki,10,2,0.0,0.0,-0.7027011101421264
+Historical - Anglo-Saxon - Literary - NT - Hatton Gospels,1,1200,0.19916666666666666,0.17833333333333334,14.190800093453976
+Historical - Anglo-Saxon - Literary - NT - Hatton Gospels,10,120,0.03333333333333333,0.016666666666666666,2.6842533216575792
+Historical - Anglo-Saxon - Literary - NT - Hatton Gospels,50,24,0.0,0.0,-0.21005595153869464
+Historical - Anglo-Saxon - Literary - NT - Hatton Gospels,100,12,0.0,0.0,-0.5360287757143243
+Historical - Anglo-Saxon - Technical - Leechbook,1,16,0.0625,0.0625,0.0
+Historical - Anglo-Saxon - Technical - Leechbook,10,1,0.0,0.0,-1.6845076052199466
+Historical - Arabic - Literary - Quran,1,1304,0.370398773006135,0.3696319018404908,3.389830508474576
+Historical - Arabic - Literary - Quran,10,130,0.015384615384615385,0.0,-0.009108383439337953
+Historical - Arabic - Literary - Quran,50,26,0.0,0.0,-0.2715150493123516
+Historical - Arabic - Literary - Quran,100,13,0.0,0.0,-0.38320209345290857
+Historical - Arabic - Technical - Avicenna,1,8643,0.29445794284391996,0.2909869258359366,7.612507305669198
+Historical - Arabic - Technical - Avicenna,10,864,0.02199074074074074,0.009259259259259259,0.5229525100541588
+Historical - Arabic - Technical - Avicenna,50,172,0.0,0.0,-0.2814366491117545
+Historical - Arabic - Technical - Avicenna,100,86,0.0,0.0,-0.42810476293011895
+Historical - English - Literary - NT (KJV),1,3014,0.06569343065693431,0.06370272063702721,2.4969733656174333
+Historical - English - Literary - NT (KJV),10,301,0.0,0.0,-0.22564935064935066
+Historical - English - Literary - NT (KJV),50,60,0.0,0.0,-0.9955062760508944
+Historical - English - Literary - NT (KJV),100,30,0.0,0.0,-1.1101987366735204
+Historical - English - Technical - Secreta Alberti,1,345,0.08115942028985507,0.07536231884057971,2.951234017246506
+Historical - English - Technical - Secreta Alberti,10,34,0.0,0.0,-0.6334675768774787
+Historical - English - Technical - Secreta Alberti,50,6,0.0,0.0,-1.206065884319214
+Historical - English - Technical - Secreta Alberti,100,3,0.0,0.0,-1.273198627379777
+Historical - Flemish - Literary - NT,1,396,0.1414141414141414,0.13383838383838384,9.458497939764666
+Historical - Flemish - Literary - NT,10,39,0.02564102564102564,0.02564102564102564,1.6935221834672756
+Historical - Flemish - Literary - NT,50,7,0.0,0.0,-0.46355889924055654
+Historical - Flemish - Literary - NT,100,3,0.0,0.0,-0.7820743862605345
+Historical - Flemish - Technical - Cruydeboeck,1,178,0.1348314606741573,0.12921348314606743,1.694915254237288
+Historical - Flemish - Technical - Cruydeboeck,10,17,0.0,0.0,-0.6243591934381408
+Historical - Flemish - Technical - Cruydeboeck,50,3,0.0,0.0,-1.0121307565976734
+Historical - Flemish - Technical - Cruydeboeck,100,1,0.0,0.0,-1.2165252164934943
+Historical - French - Literary - NT - Martin,1,3266,0.1451316595223515,0.1411512553582364,3.389830508474576
+Historical - French - Literary - NT - Martin,10,326,0.0,0.0,-0.12588718355582915
+Historical - French - Literary - NT - Martin,50,65,0.0,0.0,-0.7502338879449834
+Historical - French - Literary - NT - Martin,100,32,0.0,0.0,-0.8237485733221529
+Historical - German - Literary - NT - Luther,1,2825,0.12318584070796461,0.11823008849557522,16.324311838919332
+Historical - German - Literary - NT - Luther,10,282,0.0035460992907801418,0.0035460992907801418,2.9575639826147384
+Historical - German - Literary - NT - Luther,50,56,0.0,0.0,-0.20163115002851684
+Historical - German - Literary - NT - Luther,100,28,0.0,0.0,-0.7077790337847166
+Historical - German - Technical - German Herbarium,1,217,0.14746543778801843,0.14746543778801843,1.2403697996918335
+Historical - German - Technical - German Herbarium,10,21,0.0,0.0,-0.35095821450177167
+Historical - German - Technical - German Herbarium,50,4,0.0,0.0,-0.8617024536262283
+Historical - German - Technical - German Herbarium,100,2,0.0,0.0,-0.911392420433955
+Historical - Greek - Literary - NT - Textus Receptus,1,2356,0.1337011884550085,0.1307300509337861,3.7220485329470545
+Historical - Greek - Literary - NT - Textus Receptus,10,235,0.00425531914893617,0.0,-0.09719254068703458
+Historical - Greek - Literary - NT - Textus Receptus,50,47,0.0,0.0,-0.5899917675145303
+Historical - Greek - Literary - NT - Textus Receptus,100,23,0.0,0.0,-0.670598389237266
+Historical - Greek - Technical - De odoribus,1,91,0.06593406593406594,0.06593406593406594,0.0
+Historical - Greek - Technical - De odoribus,10,9,0.0,0.0,-1.153132635664396
+Historical - Greek - Technical - De odoribus,50,1,0.0,0.0,-1.5315714835678533
+Historical - Italian - Literary - NT - Diodati,1,2860,0.16958041958041958,0.16888111888111887,2.9587960257159556
+Historical - Italian - Literary - NT - Diodati,10,286,0.0,0.0,-0.2671579025934742
+Historical - Italian - Literary - NT - Diodati,50,57,0.0,0.0,-0.5972612945412785
+Historical - Italian - Literary - NT - Diodati,100,28,0.0,0.0,-0.6947145672214112
+Historical - Italian - Technical - Della Pittura,1,279,0.22939068100358423,0.22939068100358423,1.2403697996918335
+Historical - Italian - Technical - Della Pittura,10,27,0.0,0.0,-0.3548487205474501
+Historical - Italian - Technical - Della Pittura,50,5,0.0,0.0,-0.6753433348260934
+Historical - Italian - Technical - Della Pittura,100,2,0.0,0.0,-0.8241789419886254
+Historical - Latin - Literary - NT (Vulgate),1,3415,0.1534407027818448,0.1513909224011713,7.127723970944308
+Historical - Latin - Literary - NT (Vulgate),10,341,0.005865102639296188,0.002932551319648094,1.1439462518471406
+Historical - Latin - Literary - NT (Vulgate),50,68,0.0,0.0,-0.33704166372042954
+Historical - Latin - Literary - NT (Vulgate),100,34,0.0,0.0,-0.47053674546868735
+Historical - Latin - Technical - Pliny's Natural History,1,6794,0.49116867824551075,0.49116867824551075,1.694915254237288
+Historical - Latin - Technical - Pliny's Natural History,10,679,0.050073637702503684,0.0014727540500736377,0.0
+Historical - Latin - Technical - Pliny's Natural History,50,135,0.0,0.0,-0.17734618678357333
+Historical - Latin - Technical - Pliny's Natural History,100,67,0.0,0.0,-0.24936813035724104
+Historical - Latin (Abbreviated) - Literary - NT (Vulgate),1,3418,0.10590988882387362,0.08923346986541837,6.2502609167571155
+Historical - Latin (Abbreviated) - Literary - NT (Vulgate),10,341,0.002932551319648094,0.002932551319648094,0.2427225947020463
+Historical - Latin (Abbreviated) - Literary - NT (Vulgate),50,68,0.0,0.0,-0.4996077942585064
+Historical - Latin (Abbreviated) - Literary - NT (Vulgate),100,34,0.0,0.0,-0.6999953193115086
+Historical - Latin (Abbreviated) - Technical - Pliny's Natural History,1,6793,0.3125276019431768,0.30855292212571767,4.116468945862344
+Historical - Latin (Abbreviated) - Technical - Pliny's Natural History,10,679,0.054491899852724596,0.030927835051546393,0.3995877631755389
+Historical - Latin (Abbreviated) - Technical - Pliny's Natural History,50,135,0.0,0.0,-0.23452653437696042
+Historical - Latin (Abbreviated) - Technical - Pliny's Natural History,100,67,0.0,0.0,-0.3594949022774779
+Historical - Mayan (Kaqchikel) - Literary - Annals of the Cakchiquels,1,259,0.10424710424710425,0.0888030888030888,3.389830508474576
+Historical - Mayan (Kaqchikel) - Literary - Annals of the Cakchiquels,10,25,0.0,0.0,-0.47479030615431306
+Historical - Mayan (Kaqchikel) - Literary - Annals of the Cakchiquels,50,5,0.0,0.0,-1.0573381493822755
+Historical - Mayan (Kaqchikel) - Literary - Annals of the Cakchiquels,100,2,0.0,0.0,-1.223957676255886
+Historical - Mayan (Yucatec) - Technical - Chilam Balam,1,17,0.5294117647058824,0.47058823529411764,1.694915254237288
+Historical - Mayan (Yucatec) - Technical - Chilam Balam,10,1,0.0,0.0,-0.9371643120739523
+Historical - Nahuatl - Literary - Nican Mopohua,1,55,0.0,0.0,-0.43103448275862066
+Historical - Nahuatl - Literary - Nican Mopohua,10,5,0.0,0.0,-3.1799546868739244
+Historical - Nahuatl - Literary - Nican Mopohua,50,1,0.0,0.0,-4.208332958811672
+Historical - Nahuatl - Technical - Florentine Codex,1,36,0.0,0.0,-0.5377972087383327
+Historical - Nahuatl - Technical - Florentine Codex,10,3,0.0,0.0,-2.2247149940096507
+Historical - Portuguese - Technical - Coloquios dos simples,1,88,0.06818181818181818,0.06818181818181818,0.0
+Historical - Portuguese - Technical - Coloquios dos simples,10,8,0.0,0.0,-1.1446239030177323
+Historical - Portuguese - Technical - Coloquios dos simples,50,1,0.0,0.0,-1.4741418593505708
+Historical - Russian - Literary - NT - Codex Marianus,1,984,0.2652439024390244,0.2632113821138211,3.389830508474576
+Historical - Russian - Literary - NT - Codex Marianus,10,98,0.0,0.0,-0.16055300836438366
+Historical - Russian - Literary - NT - Codex Marianus,50,19,0.0,0.0,-0.5668437105462236
+Historical - Russian - Literary - NT - Codex Marianus,100,9,0.0,0.0,-0.6067598030462159
+Historical - Sanskrit - Literary - Mahabharata,1,1159,0.4883520276100086,0.4883520276100086,6.333232445520581
+Historical - Sanskrit - Literary - Mahabharata,10,115,0.21739130434782608,0.11304347826086956,1.5896799024952
+Historical - Sanskrit - Literary - Mahabharata,50,23,0.08695652173913043,0.08695652173913043,0.242461857715326
+Historical - Sanskrit - Literary - Mahabharata,100,11,0.09090909090909091,0.0,-0.07894874249941307
+Historical - Sanskrit - Technical - Charaka Samhita,1,346,0.4190751445086705,0.4161849710982659,5.084745762711865
+Historical - Sanskrit - Technical - Charaka Samhita,10,34,0.20588235294117646,0.17647058823529413,0.3321702771220597
+Historical - Sanskrit - Technical - Charaka Samhita,50,6,0.0,0.0,-0.3162959002095856
+Historical - Sanskrit - Technical - Charaka Samhita,100,3,0.0,0.0,-0.4376036301435806
+Historical - Spanish - Literary - NT - Sagradas Escrituras,1,2774,0.06452775775054073,0.06236481614996395,2.951234017246506
+Historical - Spanish - Literary - NT - Sagradas Escrituras,10,277,0.0,0.0,-0.6235190248348143
+Historical - Spanish - Literary - NT - Sagradas Escrituras,50,55,0.0,0.0,-1.1432036386460545
+Historical - Spanish - Literary - NT - Sagradas Escrituras,100,27,0.0,0.0,-1.3198602494893523
+Historical - Spanish - Technical - De Materia Medica,1,20,0.15,0.15,0.0
+Historical - Spanish - Technical - De Materia Medica,10,2,0.0,0.0,-0.9292731240326522
+Modern - Arabic - Literary - NT,1,1821,0.3344316309719934,0.3316858868753432,5.084745762711865
+Modern - Arabic - Literary - NT,10,182,0.04945054945054945,0.027472527472527472,0.2769081079645078
+Modern - Arabic - Literary - NT,50,36,0.0,0.0,-0.16945845266425721
+Modern - Arabic - Literary - NT,100,18,0.0,0.0,-0.28243365323808434
+Modern - Arabic - Technical - Voynich Wiki,1,34,0.35294117647058826,0.35294117647058826,1.694915254237288
+Modern - Arabic - Technical - Voynich Wiki,10,3,0.6666666666666666,0.0,-0.02267991654392345
+Modern - Chinese (Pinyin) - Literary - NT - Matthew,1,472,0.2627118644067797,0.24364406779661016,3.389830508474576
+Modern - Chinese (Pinyin) - Literary - NT - Matthew,10,47,0.06382978723404255,0.06382978723404255,0.3050841714961651
+Modern - Chinese (Pinyin) - Literary - NT - Matthew,50,9,0.0,0.0,-0.4461468479125128
+Modern - Chinese (Pinyin) - Literary - NT - Matthew,100,4,0.0,0.0,-0.5587193045375778
+Modern - Chinese (Pinyin) - Technical - Voynich Wiki,1,32,0.34375,0.34375,3.389830508474576
+Modern - Chinese (Pinyin) - Technical - Voynich Wiki,10,3,0.0,0.0,-0.3819063458817065
+Modern - English - Literary - NT,1,3098,0.0855390574564235,0.08360232408005165,3.914111896286064
+Modern - English - Literary - NT,10,309,0.0,0.0,-0.3269634938922671
+Modern - English - Literary - NT,50,61,0.0,0.0,-0.9808951440553457
+Modern - English - Literary - NT,100,30,0.0,0.0,-1.1116064612277199
+Modern - English - Technical - Voynich Wiki,1,132,0.08333333333333333,0.08333333333333333,1.2403697996918335
+Modern - English - Technical - Voynich Wiki,10,13,0.0,0.0,-0.4940251227798522
+Modern - English - Technical - Voynich Wiki,50,2,0.0,0.0,-0.9022887900906297
+Modern - English - Technical - Voynich Wiki,100,1,0.0,0.0,-1.1028315360621412
+Modern - French - Literary - NT,1,3162,0.13757115749525617,0.13440860215053763,5.740680669315816
+Modern - French - Literary - NT,10,316,0.0031645569620253164,0.0031645569620253164,1.023858061816781
+Modern - French - Literary - NT,50,63,0.0,0.0,-0.4753711975731262
+Modern - French - Literary - NT,100,31,0.0,0.0,-0.7441427467172261
+Modern - French - Technical - Voynich Wiki,1,139,0.19424460431654678,0.19424460431654678,1.694915254237288
+Modern - French - Technical - Voynich Wiki,10,13,0.0,0.0,-0.5395066754075029
+Modern - French - Technical - Voynich Wiki,50,2,0.0,0.0,-0.8667249039526714
+Modern - French - Technical - Voynich Wiki,100,1,0.0,0.0,-1.040654152349952
+Modern - German - Literary - NT,1,2831,0.13811374072765806,0.1314023313316849,6.209391698256319
+Modern - German - Literary - NT,10,283,0.0035335689045936395,0.0035335689045936395,1.3844797175048031
+Modern - German - Literary - NT,50,56,0.0,0.0,-0.30759417405423134
+Modern - German - Literary - NT,100,28,0.0,0.0,-0.7788598601865698
+Modern - German - Technical - Voynich Wiki,1,96,0.3333333333333333,0.3333333333333333,1.694915254237288
+Modern - German - Technical - Voynich Wiki,10,9,0.1111111111111111,0.0,-0.031759819691623205
+Modern - German - Technical - Voynich Wiki,50,1,0.0,0.0,-0.40725107559291934
+Modern - Hebrew - Literary - NT,1,1827,0.36015325670498083,0.35358511220580185,3.389830508474576
+Modern - Hebrew - Literary - NT,10,182,0.09340659340659341,0.03296703296703297,0.401699815662103
+Modern - Hebrew - Literary - NT,50,36,0.0,0.0,-0.16063916832088723
+Modern - Hebrew - Literary - NT,100,18,0.0,0.0,-0.259255753551564
+Modern - Hebrew - Technical - Voynich Wiki,1,23,0.5652173913043478,0.5652173913043478,1.694915254237288
+Modern - Hebrew - Technical - Voynich Wiki,10,2,0.5,0.0,-0.09763789687810727
+Modern - Italian - Literary - NT,1,2798,0.17548248749106504,0.17476769120800573,14.629396584682048
+Modern - Italian - Literary - NT,10,279,0.0035842293906810036,0.0035842293906810036,3.222340834619358
+Modern - Italian - Literary - NT,50,55,0.01818181818181818,0.01818181818181818,0.2029286245607112
+Modern - Italian - Literary - NT,100,27,0.0,0.0,-0.4202962201676019
+Modern - Italian - Technical - Voynich Wiki,1,48,0.25,0.25,1.2484866828087167
+Modern - Italian - Technical - Voynich Wiki,10,4,0.0,0.0,-0.5813652469732324
+Modern - Maori - Literary - NT,1,3885,0.01287001287001287,0.009523809523809525,1.5740538683992806
+Modern - Maori - Literary - NT,10,388,0.0,0.0,-1.532801805533972
+Modern - Maori - Literary - NT,50,77,0.0,0.0,-2.295376095650635
+Modern - Maori - Literary - NT,100,38,0.0,0.0,-2.3304532176504167
+Modern - Maori - Technical - Polandball Wiki,1,23,0.0,0.0,-1.3917492911386908
+Modern - Maori - Technical - Polandball Wiki,10,2,0.0,0.0,-3.434546888380827
+Modern - Portuguese - Technical - Voynich Wiki,1,45,0.15555555555555556,0.15555555555555556,1.694915254237288
+Modern - Portuguese - Technical - Voynich Wiki,10,4,0.0,0.0,-0.6711681174137724
+Modern - Russian - Technical - Voynich Wiki,1,97,0.4329896907216495,0.422680412371134,3.389830508474576
+Modern - Russian - Technical - Voynich Wiki,10,9,0.0,0.0,-0.14990668917658367
+Modern - Russian - Technical - Voynich Wiki,50,1,0.0,0.0,-0.39644178621730986
+Modern - Spanish - Technical - Voynich Wiki,1,116,0.10344827586206896,0.10344827586206896,0.7939412282632621
+Modern - Spanish - Technical - Voynich Wiki,10,11,0.0,0.0,-0.711349298009915
+Modern - Spanish - Technical - Voynich Wiki,50,2,0.0,0.0,-0.9849226318146463
+Modern - Spanish - Technical - Voynich Wiki,100,1,0.0,0.0,-1.1455046406396416
+Modern - Swahili - Literary - NT,1,2320,0.2021551724137931,0.19956896551724138,14.992303330186683
+Modern - Swahili - Literary - NT,10,232,0.017241379310344827,0.008620689655172414,3.4412883864727974
+Modern - Swahili - Literary - NT,50,46,0.021739130434782608,0.021739130434782608,0.05470392880879205
+Modern - Swahili - Literary - NT,100,23,0.0,0.0,-0.33018453747540305
+Modern - Swahili - Technical - Lung Cancer Wiki,1,72,0.1111111111111111,0.08333333333333333,2.9587960257159556
+Modern - Swahili - Technical - Lung Cancer Wiki,10,7,0.0,0.0,-1.1313076771680541
+Modern - Swahili - Technical - Lung Cancer Wiki,50,1,0.0,0.0,-1.6550145187899346
+Modern - Tagalog - Literary - NT - Ang Dating Biblia,1,3301,0.04513783701908512,0.040290820963344444,2.9587960257159556
+Modern - Tagalog - Literary - NT - Ang Dating Biblia,10,330,0.0,0.0,-0.6846542096434434
+Modern - Tagalog - Literary - NT - Ang Dating Biblia,50,66,0.0,0.0,-1.411036505841406
+Modern - Tagalog - Literary - NT - Ang Dating Biblia,100,33,0.0,0.0,-1.4186436899458679
+Modern - Tagalog - Technical - Tuberculosis Wiki,1,104,0.04807692307692308,0.028846153846153848,1.2563187630092179
+Modern - Tagalog - Technical - Tuberculosis Wiki,10,10,0.0,0.0,-1.5604436180776577
+Modern - Tagalog - Technical - Tuberculosis Wiki,50,2,0.0,0.0,-1.8468849801699934
+Modern - Tagalog - Technical - Tuberculosis Wiki,100,1,0.0,0.0,-1.8739062244701066
+Modern - Turkish - Literary - NT,1,1903,0.48712559117183396,0.48554913294797686,3.389830508474576
+Modern - Turkish - Literary - NT,10,190,0.17894736842105263,0.08421052631578947,0.4175654853620955
+Modern - Turkish - Literary - NT,50,38,0.02631578947368421,0.0,-0.08643481212462109
+Modern - Turkish - Literary - NT,100,19,0.0,0.0,-0.10752927111493202
+Modern - Turkish - Technical - Middle Ages Wiki,1,53,0.5094339622641509,0.5094339622641509,1.2403697996918335
+Modern - Turkish - Technical - Middle Ages Wiki,10,5,0.0,0.0,-0.18614187626230447
+Modern - Turkish - Technical - Middle Ages Wiki,50,1,0.0,0.0,-0.4126338939905952
+Modern - Wolof - Technical - Senegal Wiki,1,74,0.28378378378378377,0.2702702702702703,5.826223414122149
+Modern - Wolof - Technical - Senegal Wiki,10,7,0.14285714285714285,0.14285714285714285,0.49529443494768477
+Modern - Wolof - Technical - Senegal Wiki,50,1,0.0,0.0,-0.890761667531562
+Modern - Yoruba - Technical - Jupiter Wiki,1,53,0.22641509433962265,0.22641509433962265,1.694915254237288
+Modern - Yoruba - Technical - Jupiter Wiki,10,5,0.0,0.0,-0.5004331883984441
+Modern - Yoruba - Technical - Jupiter Wiki,50,1,0.0,0.0,-0.8436715743319299

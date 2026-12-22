@@ -1,0 +1,8 @@
+Ajoin Counter({'ABBA': 4, 'ABAB': 1}) 0.324
+Asplit Counter({'ABBA': 4, 'ABAB': 2}) 0.494
+Araw Counter({'ABBA': 4, 'ABAB': 1}) 0.324
+TakA Counter({'ABBA': 4, 'ABAB': 3}) 0.509
+Bjoin Counter({'ABBA': 3, 'AABB': 1}) 1.203
+Bsplit Counter({'ABBA': 3, 'ABAB': 2, 'AABB': 1}) 1.387
+Braw Counter({'ABBA': 3, 'AABB': 1}) 1.099
+TakB Counter({'ABBA': 3, 'ABAB': 2, 'AABB': 1}) 1.443

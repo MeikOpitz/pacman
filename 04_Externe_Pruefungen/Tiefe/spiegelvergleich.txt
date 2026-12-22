@@ -1,0 +1,17 @@
+            windows  ABBA  ABAB  AABB
+g                                    
+Conlangs     542636    39   112     4
+Gibberish      9961     1     2     0
+Historical  3189644    84   326    18
+Modern      1714159    74   423    12
+TakA          11073     4     4     0
+TakB          22980     4     2     1
+ZLA            9469     4     1     0
+ZLB           20484     3     0     1
+                                                 name  ABBA
+63                   Modern - Swahili - Literary - NT    32
+56                   Modern - Italian - Literary - NT    30
+2              Conlangs - Interlingua - Literary - NT    29
+24       Historical - German - Literary - NT - Luther    28
+15  Historical - Anglo-Saxon - Literary - NT - Hat...    21
+32  Historical - Latin (Abbreviated) - Literary - ...    13

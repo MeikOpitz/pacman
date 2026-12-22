@@ -1,0 +1,7 @@
+Seiten 173 [(('H', 'A', '1'), 76), (('S', 'B', '3'), 22), (('H', 'B', '2'), 20), (('B', 'B', '2'), 19), (('P', 'A', '1'), 16), (('H', 'B', '5'), 5), (('H', 'B', '3'), 5), (('T', 'B', '2'), 4), (('S', 'A', '3'), 2), (('C', 'B', '2'), 2), (('T', 'A', '1'), 1), (('T', 'B', '5'), 1)]
+Gleiche Hand+Sprache: mittlere Ähnlichkeit (Anzahl Paare)
+  gleiche Lage  gleiche Bildart 0.083 (870)      andere Bildart 0.080 (62)
+  1-2 Lagen     gleiche Bildart 0.035 (1232)     andere Bildart 0.053 (324)
+  3-6           gleiche Bildart 0.031 (1005)     andere Bildart 0.046 (112)
+  7+            gleiche Bildart 0.017 (483)      andere Bildart 0.031 (1547)
+Bildart-Effekt bei gleichem Lagenabstand: -0.0128 | Null (zyklisch verschobene Bildarten) Median -0.0067 p≈ 0.98

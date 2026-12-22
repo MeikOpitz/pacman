@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Voynich-Manuskript – Ergebnisse der Gegenprüfung</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>body{max-width:900px;color:#183636;background:#fffdf8;font:17px/1.6 system-ui;margin:auto;padding:5%}h1,h2{font-family:Georgia;line-height:1.2}h1{border-top:3px solid #986836;padding-top:1em}a{color:#006760}table{display:block;overflow:auto;border-collapse:collapse;font-size:15px}th,td{padding:7px;border-bottom:1px solid #ccc}th{background:#e5eee9}pre{overflow:auto}blockquote{border-left:3px solid #986836;padding-left:1em}@media print{h1{break-before:page}table,pre{font-size:10pt;white-space:normal}}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Voynich-Manuskript – Ergebnisse der Gegenprüfung</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#was-die-untersuchung-zeigt"
+id="toc-was-die-untersuchung-zeigt">Was die Untersuchung zeigt</a></li>
+<li><a href="#gutachten-zum-voynich-prüfpaket-von-meik"
+id="toc-gutachten-zum-voynich-prüfpaket-von-meik">Gutachten zum
+Voynich-Prüfpaket von Meik</a></li>
+<li><a
+href="#wie-gut-erklärt-das-vorgeschlagene-schreibverfahren-den-voynich-text"
+id="toc-wie-gut-erklärt-das-vorgeschlagene-schreibverfahren-den-voynich-text">Wie
+gut erklärt das vorgeschlagene Schreibverfahren den
+Voynich-Text?</a></li>
+<li><a href="#bild-und-absatz-in-beinecke-ms-408"
+id="toc-bild-und-absatz-in-beinecke-ms-408">Bild und Absatz in Beinecke
+MS 408</a></li>
+<li><a href="#sieben-spiegel-im-voynich-manuskript"
+id="toc-sieben-spiegel-im-voynich-manuskript">Sieben Spiegel im
+Voynich-Manuskript</a></li>
+</ul>
+</nav>
+<h1 id="was-die-untersuchung-zeigt">Was die Untersuchung zeigt</h1>
+<p>Am zuverlässigsten ist der Befund zur Zeilengrenze. In beiden
+Umschriften schwächt sich der Zusammenhang zwischen der Endung einer
+Zeichenfolge und einem folgenden EVA-q am Zeilenumbruch stark ab. Die
+untersuchte Schreibmaschine erzeugt zu wenige identische und ähnliche
+Nachbarn. Die sieben Spiegelmuster sind dokumentiert, ihre Deutung
+bleibt offen. Die Ergebnisse erlauben keine Entscheidung darüber, ob der
+Text lesbaren Inhalt trägt.</p>
+<p>Die vier Berichte folgen in zeitlicher Reihenfolge. Für die
+korrigierte Zuordnung zu Currier A und B und den Modellvergleich gilt
+der zweite Bericht. Der vierte enthält die sieben Fundstellen mit Links
+zu Yale. Die Untersuchungen betreffen ausgewählte Fragen aus den 154
+Runden.</p>
+<h1 id="gutachten-zum-voynich-prüfpaket-von-meik">Gutachten zum
+Voynich-Prüfpaket von Meik</h1>
+<p><strong>Empfehlung – vor Veröffentlichung grundlegend
+überarbeiten.</strong> Als empirische Arbeit über die Position von
+Zeichenfolgen ist das Projekt interessant. Die Schätzung 85:15 hat keine
+statistische Grundlage. Es fehlen definierte Alternativhypothesen,
+Vorwahrscheinlichkeiten und Wahrscheinlichkeiten der Daten unter diesen
+Hypothesen. Die 154 Runden nutzen wiederholt dasselbe Material. Sie
+liefern keine 154 unabhängigen Bestätigungen.</p>
+<h2 id="der-stärkste-befund">Der stärkste Befund</h2>
+<p>In ZL3b bezeichnet „Token“ hier eine bereinigte Zeichenfolge zwischen
+sicheren Trennstellen. Currier A und B sind Textgruppen. Die Lautwerte
+von EVA-Zeichen sind unbekannt. Das Wort „Lautregel“ setzt die Deutung
+bereits voraus.</p>
+<p><strong>Vorschlag für den Ergebnisteil</strong></p>
+<blockquote>
+<p>In den untersuchten Absatzzeilen der ZL3b-Umschrift hängt die
+Häufigkeit eines anlautenden EVA-q von der Endung des vorhergehenden
+Tokens ab. In Currier B folgt innerhalb einer Zeile auf -y in 2.919 von
+8.886 Fällen ein q (32,85 %), auf -n, -r, -l oder -s in 676 von 8.967
+Fällen (7,54 %). An fortlaufenden Zeilenumbrüchen derselben Seite sind
+die Anteile ähnlich (134/786 bzw. 107/648, also 17,05 % bzw. 16,51 %).
+Auch in Currier A schwächt sich der Unterschied ab. Dieser Befund
+beschreibt die Position von Zeichen in der Umschrift. Er lässt offen,
+wie der Text entstand und ob er sprachlichen Inhalt trägt.</p>
+</blockquote>
+<h3
+id="direkter-vergleich-statt-zweier-getrennter-signifikanztests">Direkter
+Vergleich statt zweier getrennter Signifikanztests</h3>
+<p>Zusatztest mit denselben Folgezeilen für beide Bedingungen. Nur
+Fortsetzungen mit mindestens zwei erhaltenen Tokens. Pro Bedingung wurde
+die Differenz der q-Anteile nach -y und nach -n/r/l/s berechnet. Die
+letzte Spalte zeigt die Differenz dieser Differenzen in Prozentpunkten.
+5.000 Bootstrap-Stichproben auf Ebene der Seitenkennungen,
+Perzentilintervalle.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Gruppe und Behandlung unsicherer Leerzeichen</th>
+<th style="text-align: right;">innerhalb</th>
+<th style="text-align: right;">über Umbruch</th>
+<th style="text-align: right;">Rückgang [95 %]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A zusammengezogen</td>
+<td style="text-align: right;">8,90</td>
+<td style="text-align: right;">0,06</td>
+<td style="text-align: right;">8,85 [3,56 bis 14,07]</td>
+</tr>
+<tr class="even">
+<td>A getrennt</td>
+<td style="text-align: right;">8,73</td>
+<td style="text-align: right;">0,02</td>
+<td style="text-align: right;">8,71 [3,41 bis 14,14]</td>
+</tr>
+<tr class="odd">
+<td>B zusammengezogen</td>
+<td style="text-align: right;">25,89</td>
+<td style="text-align: right;">0,54</td>
+<td style="text-align: right;">25,36 [21,52 bis 29,37]</td>
+</tr>
+<tr class="even">
+<td>B getrennt</td>
+<td style="text-align: right;">25,74</td>
+<td style="text-align: right;">0,64</td>
+<td style="text-align: right;">25,10 [21,14 bis 28,89]</td>
+</tr>
+</tbody>
+</table>
+<p>Die kleinere Auswahl erklärt Abweichungen zum Ergebnisteil. A umfasst
+115, B 89 Seitenkennungen. Das Intervall für den Umbrucheffekt selbst
+reicht bei B von −2,05 bis +2,99 Punkten, bei A von −4,82 bis +4,80.
+Kleine Effekte bleiben möglich. Der Test ist explorativ, weil q und die
+Endungsgruppen aus der Vorarbeit stammen. Benachbarte Seiten können
+abhängig sein. Als Replikation bieten sich ganze Lagen als Blöcke und
+eine zweite Umschrift an. Der Parser entfernt unlesbare Tokens und kann
+dadurch künstliche Nachbarschaften erzeugen. Zusätzlich nur unmittelbar
+lesbare Originalpaare prüfen.</p>
+<p><strong>Befunde 1 und 3.</strong> zeile.py reproduziert A
+0,124/−0,002 und B 0,227/0,007 Bit. Gemessen wird letztes Zeichen gegen
+bis zu zwei Folgezeichen. Fünf globale Mischungen der Folgeseite der
+Paare ergeben die Korrektur. Mit 1.999 Mischungen erhalte ich A
+0,1240/0,0002 und B 0,2267/0,0046. Einseitige Permutations-p-Werte am
+Umbruch 0,479 und 0,301. Mit der im Methodentext beschriebenen
+zeileninternen Tokenmischung erhalte ich innerhalb A 0,106 und B 0,210
+Bit (je 499 Mischungen, p=0,002). Der Befund bleibt erhalten. Der
+negative korrigierte Wert entsteht durch Subtraktion. Die 17.853
+Vergleichspositionen bei „sa“ in B berücksichtigen nur Vorgängerendungen
+mit mindestens 300 Vorkommen und schließen Zeilenenden ein. Insgesamt
+liegen 18.656 Binnenpaare vor. Die Formulierung „an jeder Zeile“ ist
+durch Gruppenmittel nicht gedeckt. Auch bedeutungstragende Texte können
+in syntaktischen oder metrischen Zeilen organisiert sein.</p>
+<h2 id="was-die-weiteren-tests-leisten">Was die weiteren Tests
+leisten</h2>
+<p><strong>2 – Zusatznutzen des Vorgängertokens.</strong> Die
+Originalfunktion ergibt A −0,294 bei 13 und B −1,351 bei 26 ausgewählten
+Präfixen. Gemessen wird die Änderung einer relativen
+Vorhersageverbesserung in Prozentpunkten zwischen zwei geglätteten
+Modellen. Ziel ist eine binäre Präfixvariante. Negative Werte können
+durch seltene Vorgänger und die Glättung entstehen. Der Test erfasst
+weder die gesamte Nachbarverteilung noch unmittelbar Grammatik oder
+Bedeutung. Auch ein bedeutungsvoller Text mit unabhängig gewählten
+Schreibvarianten könnte hier null erreichen.</p>
+<p>Die 39 archivierten Werte in wpB.json stimmen einzeln exakt. Beim
+angegebenen Git-Stand erfüllen 63 XML-Dateien die Kriterien von wp_B.py,
+Minimum +2,25 (Tuareg-PART). Die Auswahl der 39 ist damit ungeklärt. Die
+Stichprobe zielt auf B mit 21.072 Tokens, A hat nur 9.841. Ganze Verse
+führen zu leichten Überschreitungen. Die Zahl der Dateien ist keine Zahl
+unabhängiger Sprachen.</p>
+<p>In sandhi.py erfasst der Ausdruck für seg auch segmentation und damit
+XML-Metadaten bis zum Ende des ersten Verses. [a-z] zerlegt zudem manche
+Wörter. Nach XML-Parsing und Unicode-Buchstabenerkennung bei weiter
+entfernter Diakritik erfüllen 59 der 63 erneut geprüften Dateien die
+Mindestzahl von fünf Präfixen. Alle 59 bleiben positiv, Minimum +2,37.
+Das ist ein belastbarer Unterschied in dieser Aufgabe. Die übrigen
+Korpusdateien wurden für diese Sensitivitätsanalyse nicht neu
+ausgewählt. Für die Endfassung Präfixe ausschließlich im Trainingsanteil
+auswählen, nach Seiten bzw. Kapiteln trennen, Glättung intern wählen, A
+separat abgleichen und nichtbiblische Texte vergleichbarer Gattung
+hinzufügen. Die Ausnahmen in wp_B.py protokollieren. Gälisch und Manx
+liegen im abgerufenen Repository bereits vor. Die zusätzlichen festen
+Pfade im Skript können den Lauf abbrechen.</p>
+<p><strong>4 – identische Nachbarn.</strong> Exakte Erwartung je Zeile
+der Länge n ist die Summe von c(c−1)/n über die Tokenhäufigkeiten c. Das
+folgt durch Summieren der Paarwahrscheinlichkeiten an n−1 Stellen. A 75
+beobachtet gegenüber 65,21 erwartet, Faktor 1,150 [0,942 bis 1,362]. B
+164 gegenüber 149,54, Faktor 1,097 [0,933 bis 1,269]. 10.000
+Seiten-Bootstraps. Bei Trennung unsicherer Leerzeichen sinken die
+Faktoren auf 1,068 und 0,983. Damit ist eine starke Unterrepräsentation
+unter diesem Nullmodell wenig plausibel. Exakte Gleichheit ist offen.
+Die Mischung hält den Zeilenwortschatz fest und kann eine Vermeidung
+bereits bei dessen Auswahl nicht erkennen. Sie zerstört auch die
+Randstruktur. Ein weiterer Test sollte die Randpositionen festhalten.
+Verse und physische Zeilen sind verschiedene Einheiten. Schon
+Indonesisch widerlegt „jeder natürliche Text“. Bei Ewe fällt der Faktor
+von 1,117 auf 0,222 nach Parserwechsel, bei Indonesisch bleibt er hoch
+(1,55). Bindestriche trennen etwa laki-laki in zwei Tokens.
+Sprachspezifische Tokenisierung dokumentieren.</p>
+<p><strong>5 – lange Ketten.</strong> Runde 141 wählt k je Text adaptiv
+und zählt bei 2k. Die 0 und 4 sind damit keine Zählung aller
+wiederkehrenden Wendungen. Überlappende Treffer können viele Positionen
+für eine einzige Formel liefern. k, tatsächliche Textlänge, unabhängige
+Fundstellen und Kurven über feste Längen berichten. Das Protokoll nennt
+nur 40.000 Zeichen für das Kauderwelsch. Bibelwiederholungen sind kein
+allgemeiner Sprachstandard.</p>
+<p><strong>6 und 7 – Bilder.</strong> kat2.py reproduziert −0,0128 bei
+Nullmedian −0,0067. Der einseitige Wert 0,98 aus 200 zyklischen
+Verschiebungen zählt Werte mindestens so groß wie den beobachteten. Er
+ist keine Wahrscheinlichkeit für fehlenden Bildbezug. Gemessen wird
+Ähnlichkeit nach grober Bildkategorie. Ein einzigartiger Pflanzenname
+kann perfekt zur Illustration passen und im Fließtext nie erscheinen.
+Eine Prüfung braucht unabhängig annotierte wiederkehrende Motive,
+vergleichbare Kontrollseiten und ausreichend Überschneidung zwischen
+Bildarten je Hand und Lage. kategorie.py trennt unsichere Leerzeichen
+anders als zeile.py.</p>
+<p><strong>8 – der Faktor 1,8.</strong> Bei B sinkt die rohe empirische
+gegenseitige Information von 6,056 auf 0,722 Bit, bei A von 7,064 auf
+1,121. Nach jeweils eigener Mischkorrektur werden daraus B 0,145 und
+0,255 sowie A 0,075 und 0,136. Beide Rohwerte sind bei vielen seltenen
+Kategorien stark verzerrt. Eine deterministische Reduktion kann nach der
+Datenverarbeitungsungleichung die tatsächliche gegenseitige Information
+nicht erhöhen. Der Quotient zweier unterschiedlich korrigierter Schätzer
+erlaubt keine Aussage, dass die Mitte bedeutungslos ist. Stattdessen auf
+zurückgehaltenen Seiten prüfen, ob Mittenglyphen bei gleichen Rändern
+die Vorhersage verbessern.</p>
+<h2 id="modellvergleich-und-priorität">Modellvergleich und
+Priorität</h2>
+<p>Runde 151 und maschine.py zeigen, dass REAL aus TE berechnet wird und
+zehn Zielgrößen die Parameterwahl bestimmen. Auch die Zeilenlängen
+kommen aus TE. Diese Hälfte dient der Validierung. Andere Kennwerte auf
+denselben Seiten sind ergänzende Diagnosen. T≈126 gegenüber 193 ist ein
+beschreibender Vergleich. Die Summe korrelierter quadrierter z-Werte ist
+keine kalibrierte Modellwahrscheinlichkeit. Das Protokoll nennt selbst
+z≈−8 bei p/f und 1,05 gegenüber 1,43 bei fast gleichen Nachbarn. Die
+Aussage „alle harten Befunde“ streichen. Außerdem stehen in Runde 151
+für das Original 0,07 Bit über Umbrüche, in der Tabelle ≈0. metrics.py
+verbindet sogar aufeinanderfolgende Listen ohne Seiten- oder
+Absatzprüfung. Stichproben und Definitionen explizit trennen.</p>
+<p>Für einen fairen Vergleich ganze Lagen vorab zurückhalten, allen
+Modellen dieselben Informationen und vergleichbaren Abstimmungsaufwand
+geben, mit und ohne vorgegebene Zeilenlängen testen und Streuung über
+Zufallsstarts berichten. Das Verfahren demonstriert eine mögliche
+Nachbildung unter Nutzung vorhandenen Wortmaterials. Historische
+Verwendung oder Überlegenheit über sämtliche publizierten Modelle folgt
+daraus nicht.</p>
+<h3 id="literatur-und-quellen">Literatur und Quellen</h3>
+<ul>
+<li><a href="https://arxiv.org/pdf/2608.17096">Rozanova und Temerev,
+arXiv:2608.17096</a>, Volltext geprüft. Tabelle 4 behandelt
+Randkopplung, Tabelle 5 bereits fortlaufende Umbrüche (normalisierter
+Index −0,036). S. 13 nennt einen Restwert 0,013 am Umbruch. Dies ist ein
+anderer Index als die Bitwerte hier. Einen allgemeinen Erstanspruch zum
+Zeilenneustart streichen. Als mögliche Erweiterung bleibt der direkte
+A/B-Kontrast für q mit alternativer Segmentierung. Priorität dafür ist
+offen.</li>
+<li>Über das Literaturverzeichnis des Volltexts abgeglichen, ohne
+separate Originalprüfung: <a
+href="https://doi.org/10.1080/01611194.2019.1596998">E. M. Smith und M.
+Ponzi (2019), Glyph combinations across word breaks in the Voynich
+manuscript, Cryptologia 43(6), 466–485</a>. <a
+href="https://doi.org/10.1080/01611194.2019.1596999">Timm und Schinner
+(2020), 44(1), 1–19</a>. <a
+href="https://doi.org/10.1353/mns.2020.0011">Lisa Fagin Davis (2020),
+Manuscript Studies 5(1), 164–180</a>. <a
+href="https://ceur-ws.org/Vol-3313/paper4.pdf">Gaskell und Bowern
+(2022), CEUR 3313, Paper 4</a>. Currier im Seminarband von M. E.
+D’Imperio, S. 20–27 und 45–65. Für Zeilenfunktionen zusätzlich Vogt
+(2012) und Steckley &amp; Steckley (2024) abgleichen.</li>
+<li>Vor Einreichung die Autorenzuordnung „Markelov“ zum Repository
+amarcus/voynich, die Publikationsdaten der übrigen Modelle und die
+Nutzungsrechte der Transkriptionen einzeln belegen. Ein Repository-Link
+allein klärt die Urheberschaft nicht.</li>
+</ul>
+<h2 id="prüfgrenzen-und-nachrechnung">Prüfgrenzen und Nachrechnung</h2>
+<p>Gezielte Gegenprüfung der Hauptthesen. Keine vollständige
+Wiederholung aller 154 Runden, der 51-Sprachen-Vollversion, der
+Bildzuordnungen am Scan, der langen Ketten oder der Modelloptimierung.
+Keine unabhängige Zweittranskription und keine vollständige
+Prioritätsrecherche. Die beigefügten Skripte laden Teile des
+mitgelieferten Python-Codes. Nur mit dem geprüften Paket ausführen.
+Erforderlich sind Python 3, NumPy und das entpackte Paket. ZL3b SHA-256
+8384ef2572444d076a9dfb22bb069808e331546832e0b456a4507adb376e7657.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/christos-c/bible-corpus.git bible</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> bible checkout 44e5fca1bfb369a5da2ee23ebc6f421c88489c5c</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">P</span><span class="op">=</span>Voynich_Pruefpaket/03_Skriptpaket</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> audit.py <span class="st">&quot;</span><span class="va">$P</span><span class="st">&quot;</span> <span class="op">&gt;</span> audit.txt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> lokal.py <span class="st">&quot;</span><span class="va">$P</span><span class="st">&quot;</span> <span class="op">&gt;</span> lokal.txt</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> bild.py <span class="st">&quot;</span><span class="va">$P</span><span class="st">&quot;</span> <span class="op">&gt;</span> bild.txt</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> audit.py <span class="st">&quot;</span><span class="va">$P</span><span class="st">&quot;</span> bible/bibles <span class="op">&gt;</span> vergleich.txt</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> robust.py <span class="st">&quot;</span><span class="va">$P</span><span class="st">&quot;</span> bible/bibles <span class="op">&gt;</span> robust.txt</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> xmlcheck.py <span class="st">&quot;</span><span class="va">$P</span><span class="st">&quot;</span> bible/bibles <span class="op">&gt;</span> xml.txt</span></code></pre></div>
+<p>vergleich.txt enthält Datei, Präfixzahl, Endungswert, +Wort und
+Wiederholungen (beobachtet, erwartet, Faktor). xml.txt enthält Datei,
+Tokenzahl, Präfixzahl, Endungswert, +Wort und Faktor. robust.txt enthält
+zunächst die drei q-Kontraste mit Intervallen, danach
+Wiederholungsfaktoren für Verse und Neunerblöcke.</p>
+<h1
+id="wie-gut-erklärt-das-vorgeschlagene-schreibverfahren-den-voynich-text">Wie
+gut erklärt das vorgeschlagene Schreibverfahren den Voynich-Text?</h1>
+<h2 id="urteil">Urteil</h2>
+<p>Das geprüfte Verfahren erzeugt einen auffälligen Teil des Musters.
+Als gemeinsame Erklärung der untersuchten Merkmale scheitert die
+eingereichte Parameterversion in allen sechs Prüfgruppen. Die
+übergeordnete Hypothese eines bedeutungsfreien Textes bleibt offen.
+Ebenso offen bleiben eine Absicht zur Täuschung und die Existenz eines
+lesbaren Inhalts. Ein Verfahren ohne vorgegebenen Sinn übernimmt mit dem
+Wortvorrat bereits Struktur aus dem Original.</p>
+<h2 id="1-der-zentrale-gegenversuch">1. Der zentrale Gegenversuch</h2>
+<p>Ich habe die in Runde 151 gewählte Version gen2 aus maschine2.py mit
+den festen Parametern (0,1 / 5 / 0,6 / 1,8 / 0,25 / 0,2 / 1,0)
+verwendet. Die sechs Kandidaten und alle Mutationsregeln bleiben
+erhalten. Kumulierte Ziehungsgewichte und Zwischenspeicherung
+beschleunigen die Berechnung. Für jede Currier-Gruppe wurden ganze Lagen
+nach absteigender Tokenzahl jeweils dem bisher kleinsten von drei
+Blöcken zugewiesen. Jeder Block diente einmal als Prüfmaterial.
+Wortvorrat, Häufigkeiten, Übergänge und Zeichenmodell wurden aus den
+übrigen beiden Blöcken berechnet. Die Aufteilung steht in clean/A.csv
+und clean/B.csv. Die A- und B-Modelle lernen getrennt.</p>
+<p>Pro Block wurden zwölf Zufallsstarts und vier Verfahren ausgewertet.
+Das ergibt 288 simulierte Texte für die bereinigte Hauptanalyse. Die
+Maschine kennt die Anzahl der Testzeilen und zieht deren Längen aus den
+Trainingszeilen. Layout bekommt die echten Testlängen. OhneMutation
+schaltet die Kandidatenmutation aus, behält die Randregeln. Zufall zieht
+unabhängig aus den Trainingshäufigkeiten. Kein Nachjustieren nach
+Sichtung der Ergebnisse. Der zusätzliche Durchlauf mit der alten
+Gruppenzuordnung dient der Fehlerkontrolle.</p>
+<p><strong>Grenze der Aussage.</strong> Die ursprünglichen Entwickler
+haben die Daten schon untersucht und die Modellparameter zum Teil daran
+gewählt. Das ist eine nachträgliche Übertragungsprüfung. Ein wirklich
+unberührter historischer Datensatz steht nicht zur Verfügung. Abschnitte
+und Hände variieren zwischen Lagen. Eine schlechte Übertragung kann
+deshalb auch für verschiedene lokale Schreibweisen sprechen. Die
+Ergebnisse sind beschreibend, die zwölf Läufe pro Bedingung sind keine
+Konfidenzintervalle.</p>
+<h3 id="mittelwerte-über-die-drei-prüfblöcke-je-gruppe">Mittelwerte über
+die drei Prüfblöcke je Gruppe</h3>
+<p>Jeder Block zählt gleich viel. Die q-Differenz ist der Abstand in
+Prozentpunkten zwischen dem q-Anteil nach -y und dem nach -n/r/l/s. Die
+beiden Nachbarspalten zählen Prozent aller zeileninternen Paare. Ähnlich
+bedeutet genau eine Einfügung, Löschung oder Ersetzung eines
+EVA-Zeichens. Die letzte Spalte zählt die zehn häufigsten Formen als
+Anteil aller Tokens.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Gruppe und Verfahren</th>
+<th style="text-align: right;">q-Differenz</th>
+<th style="text-align: right;">Zeilenende m %</th>
+<th style="text-align: right;">identisch %</th>
+<th style="text-align: right;">ähnlich %</th>
+<th style="text-align: right;">Top 10 %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A Original</td>
+<td style="text-align: right;">8,85</td>
+<td style="text-align: right;">11,43</td>
+<td style="text-align: right;">0,91</td>
+<td style="text-align: right;">3,34</td>
+<td style="text-align: right;">14,95</td>
+</tr>
+<tr class="even">
+<td>A Maschine</td>
+<td style="text-align: right;">9,92</td>
+<td style="text-align: right;">32,01</td>
+<td style="text-align: right;">0,27</td>
+<td style="text-align: right;">1,16</td>
+<td style="text-align: right;">11,15</td>
+</tr>
+<tr class="odd">
+<td>A Layout</td>
+<td style="text-align: right;">9,53</td>
+<td style="text-align: right;">31,98</td>
+<td style="text-align: right;">0,29</td>
+<td style="text-align: right;">1,21</td>
+<td style="text-align: right;">11,15</td>
+</tr>
+<tr class="even">
+<td>A ohne Mutation</td>
+<td style="text-align: right;">9,65</td>
+<td style="text-align: right;">31,74</td>
+<td style="text-align: right;">0,46</td>
+<td style="text-align: right;">1,38</td>
+<td style="text-align: right;">13,30</td>
+</tr>
+<tr class="odd">
+<td>A Zufall</td>
+<td style="text-align: right;">−0,05</td>
+<td style="text-align: right;">3,44</td>
+<td style="text-align: right;">0,46</td>
+<td style="text-align: right;">1,52</td>
+<td style="text-align: right;">14,51</td>
+</tr>
+<tr class="even">
+<td>B Original</td>
+<td style="text-align: right;">24,18</td>
+<td style="text-align: right;">17,60</td>
+<td style="text-align: right;">0,86</td>
+<td style="text-align: right;">2,98</td>
+<td style="text-align: right;">15,90</td>
+</tr>
+<tr class="odd">
+<td>B Maschine</td>
+<td style="text-align: right;">28,44</td>
+<td style="text-align: right;">32,01</td>
+<td style="text-align: right;">0,22</td>
+<td style="text-align: right;">1,20</td>
+<td style="text-align: right;">9,50</td>
+</tr>
+<tr class="even">
+<td>B Layout</td>
+<td style="text-align: right;">28,49</td>
+<td style="text-align: right;">33,08</td>
+<td style="text-align: right;">0,22</td>
+<td style="text-align: right;">1,22</td>
+<td style="text-align: right;">9,30</td>
+</tr>
+<tr class="odd">
+<td>B ohne Mutation</td>
+<td style="text-align: right;">28,88</td>
+<td style="text-align: right;">32,39</td>
+<td style="text-align: right;">0,34</td>
+<td style="text-align: right;">1,56</td>
+<td style="text-align: right;">13,37</td>
+</tr>
+</tbody>
+</table>
+<p>In allen sechs Blöcken lagen sämtliche Läufe der Maschine und der
+Layoutvariante bei gleichen und ähnlichen Nachbarn unter dem Original
+und bei End-m darüber. Die q-Differenz lag nur in zwei Blöcken innerhalb
+der jeweiligen Spannweite der Maschine. In B schwankt der reale
+Unterschied zwischen 13,26 und 34,48 Punkten. Der Mittelwert verdeckt
+das. Ohne Mutation bleibt die q-Differenz fast erhalten. Die gelernte
+Auswahlregel trägt diesen Erfolg. Das Modell bevorzugt End-m bereits bei
+der Kandidatenwahl und fügt es danach noch einmal mit eigener
+Wahrscheinlichkeit hinzu. Das ist eine plausible Ursache der
+Überproduktion.</p>
+<h3 id="kontrolle-am-ursprünglichen-anwendungsfall">Kontrolle am
+ursprünglichen Anwendungsfall</h3>
+<p>Auch auf den bereitgestellten realtrain/realtest-Dateien mit 5.496
+Testtokens und den echten Zeilenlängen tritt das Problem auf. 20 Läufe,
+Startwerte 10 bis 29, siehe original.txt.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Messung</th>
+<th style="text-align: right;">Original</th>
+<th style="text-align: right;">Modellmittel</th>
+<th style="text-align: right;">Modellspanne</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>q-Differenz in Punkten</td>
+<td style="text-align: right;">25,09</td>
+<td style="text-align: right;">25,23</td>
+<td style="text-align: right;">21,75–27,69</td>
+</tr>
+<tr class="even">
+<td>Anteil verschiedener Formen %</td>
+<td style="text-align: right;">34,90</td>
+<td style="text-align: right;">34,94</td>
+<td style="text-align: right;">33,99–35,94</td>
+</tr>
+<tr class="odd">
+<td>Identische Nachbarn %</td>
+<td style="text-align: right;">0,927</td>
+<td style="text-align: right;">0,246</td>
+<td style="text-align: right;">0,141–0,363</td>
+</tr>
+<tr class="even">
+<td>Ähnliche Nachbarn %</td>
+<td style="text-align: right;">3,548</td>
+<td style="text-align: right;">1,489</td>
+<td style="text-align: right;">1,149–1,673</td>
+</tr>
+<tr class="odd">
+<td>Zeilenende m %</td>
+<td style="text-align: right;">25,37</td>
+<td style="text-align: right;">33,29</td>
+<td style="text-align: right;">29,66–37,69</td>
+</tr>
+<tr class="even">
+<td>Identische Nachbarn relativ zur Mischung</td>
+<td style="text-align: right;">1,139</td>
+<td style="text-align: right;">1,067</td>
+<td style="text-align: right;">0,714–1,475</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Warum der alte Vergleich zu günstig ausfiel.</strong> Der
+Faktor teilt die beobachtete Zahl durch die erwartete Zahl bei
+zufälliger Anordnung innerhalb derselben Zeilen. Hat bereits die
+simulierte Zeile weniger doppelte Wörter im Vorrat, fällt auch der
+Nenner kleiner aus. Ein ähnlicher Quotient kann einen großen Unterschied
+in den tatsächlichen Häufigkeiten verdecken. Beide Größen gehören in die
+Veröffentlichung. Auch „Zeilenrand-Effekt“ und der Anteil einer
+konkreten Endung sind unterschiedliche Messungen.</p>
+<h2 id="2-die-tragfähigen-textbefunde">2. Die tragfähigen
+Textbefunde</h2>
+<h3 id="fehler-in-der-gruppenzuordnung">Fehler in der
+Gruppenzuordnung</h3>
+<p>In zeile.py und sandhi.py bleibt die alte Sprachvariable erhalten,
+wenn der nächste Seitenkopf keine L-Angabe hat. Dadurch wurden 36 Tokens
+auf f65v zu A und 346 Tokens auf acht Seiten zu B gezählt. Die Seiten
+stehen in Aclean.txt und Bclean.txt. Mit ausdrücklicher Kennzeichnung
+und mindestens zwei erhaltenen Tokens pro Zeile bleiben A 9.805 und B
+20.726 Tokens. Der Zusatznutzen des ganzen Vorgängers im Präfixtest
+beträgt −0,39 und −1,37 Prozentpunkte. Der Wiederholungsfaktor beträgt
+1,15 und 1,10. Die Richtung der früheren Ergebnisse bleibt bestehen. Das
+Feld new in den beiden Diagnose-Textdateien ist wegen leerer
+Vergleichsmenge ohne Aussage, in den Simulationsdateien ist es gegen das
+Training berechnet.</p>
+<h3 id="strenge-prüfung-der-zeilengrenzen">Strenge Prüfung der
+Zeilengrenzen</h3>
+<p>strict.py akzeptiert nur explizite Gruppen, direkt benachbarte reine
+Kleinbuchstabentokens an sicheren Punkten und für Umbrüche fortlaufende
+Nummern derselben Seite mit Plus-Markierung ohne Absatzneustart. Kein
+Überbrücken unlesbarer Tokens. Alle Werte sind q-Anteile in Prozent.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Gruppe</th>
+<th style="text-align: right;">innerhalb nach y</th>
+<th style="text-align: right;">innerhalb nach n/r/l/s</th>
+<th style="text-align: right;">über Umbruch nach y</th>
+<th style="text-align: right;">über Umbruch nach n/r/l/s</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td style="text-align: right;">17,16</td>
+<td style="text-align: right;">7,51</td>
+<td style="text-align: right;">16,28</td>
+<td style="text-align: right;">16,00</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td style="text-align: right;">34,81</td>
+<td style="text-align: right;">8,01</td>
+<td style="text-align: right;">17,72</td>
+<td style="text-align: right;">17,44</td>
+</tr>
+</tbody>
+</table>
+<p>Takahashi bestätigt die Richtung. In B sind es 32,01 gegen 6,91
+innerhalb und 14,49 gegen 14,01 über Zeilen. Für diese zweite Umschrift
+wurden alle aufeinanderfolgenden erhaltenen Zeilen derselben Seite
+berücksichtigt, einschließlich möglicher Absatzgrenzen. Der Präfixtest
+ergibt −1,21 für A und −1,15 für B. Die beiden Umschriften sind
+Beobachtungen desselben Gegenstands. Aussagen über Laute oder jedes
+einzelne Zeilenende folgen daraus nicht.</p>
+<h3 id="gibt-es-zusätzliche-ähnlichkeit-jenseits-der-endung">Gibt es
+zusätzliche Ähnlichkeit jenseits der Endung?</h3>
+<p>In checks.py wurden Vorgänger und Folgetokens innerhalb derselben
+Seite, Zweizeichenendung, Randposition und geraden bzw. ungeraden
+Paarposition neu kombiniert. In B fanden sich in den variablen Gruppen
+522 ähnliche Paare bei ca. 435 erwarteten, in Takahashi 623 bei ca. 527.
+Diese explorative Kontrolle verändert die Zeilenzusammensetzung. Sie
+verwendet für ZL noch die ursprüngliche Zuordnung. Überlappende Paare
+begrenzen die Aussage der Permutationswerte.</p>
+<p>Die strengere Gegenprobe local.py vergleicht nur austauschbare innere
+Positionen derselben Zeile, mindestens zwei Stellen auseinander. Bei
+identischen letzten zwei Zeichen ist der Überschuss ähnlicher rechter
+Nachbarn in B schwach (einseitiger Vorzeichenwechseltest auf Zeilenebene
+p≈0,42 bzw. 0,36). Bei gleichem Anfang und Ende ergibt sich ein
+stärkeres Signal (0,009 bzw. 0,016). Die Ergebnisse hängen vom
+Kontrollmodell ab. Mehrere explorative Tests, keine Korrektur für
+Mehrfachvergleiche. Daraus folgt weder eine sichere Bedeutungsbeziehung
+noch die Behauptung, dass allein die Endung zählt.</p>
+<h2 id="3-lange-wiederholungen-und-die-wahl-der-vergleichstexte">3.
+Lange Wiederholungen und die Wahl der Vergleichstexte</h2>
+<p>Die ersten 50.000 Zeichen jeder Gruppe ohne Leerzeichen liefern in
+beiden Umschriften bei der ursprünglichen adaptiven Länge 2k genau 0 und
+4 wiederholte Positionen. Die ursprünglichen neun Bibelvergleiche
+ergeben 501 bis 979, nach XML-Bereinigung 486 bis 979. Gezählt werden
+auch überlappende Positionen. Die Länge k wird je Text so gewählt, dass
+höchstens ein Zehntel der Positionen eine frühere Übereinstimmung
+hat.</p>
+<p>Eine einheitliche Länge zeigt, warum die Textgattung wichtig ist. Bei
+24 Zeichen und 50.000 Zeichen Gesamtumfang ergeben sich für A 0, für B
+4, für Isidors Pflanzenbuch 7, für Columellas Buch 12 8 und für Caesar
+112. Bei 20 Zeichen hat Isidor sogar weniger als B (33 gegenüber 45).
+Bei adaptiver Länge bleiben größere Unterschiede bestehen (Isidor 75,
+Columella 134). Die lateinischen Texte wurden wie im Prüfpaket
+normalisiert und in Zehnerblöcke geteilt. In allen neun liegt der exakte
+Faktor identischer Nachbarn zwischen 0 und 0,24. Der Vergleich mit
+festen Zehnerblöcken hat andere Randbedingungen als die
+Manuskriptzeilen.</p>
+<h2 id="4-schluss-für-eine-veröffentlichung">4. Schluss für eine
+Veröffentlichung</h2>
+<blockquote>
+<p>In zwei Umschriften des Voynich-Manuskripts schwächt sich der
+Zusammenhang zwischen bestimmten Tokenendungen und folgendem EVA-q an
+Zeilenumbrüchen deutlich ab. Ein aus dem Manuskript gespeistes
+Schreibmodell bildet diesen Zusammenhang im Mittel teilweise nach. Auf
+zurückgehaltenen Lagen erzeugt es systematisch weniger identische und
+fast identische Nachbarpaare sowie mehr Zeilenenden auf EVA-m als
+beobachtet. Die Ergebnisse grenzen diese konkrete Modellversion ein. Ob
+der Text einen lesbaren Inhalt trägt, bleibt offen.</p>
+</blockquote>
+<p>Den allgemeinen Erstanspruch zum Zeilenumbruch weiterhin vermeiden.
+Rozanova und Temerev untersuchen verwandte Größen in <a
+href="https://arxiv.org/pdf/2608.17096">Tabelle 5 und auf Seite 13</a>.
+Die Vorprüfung zu Bildern, Literatur und den Grenzen des Präfixtests
+liegt im beigefügten Gutachten. Bei abweichenden Gruppengrößen gilt die
+bereinigte Analyse dieses Berichts.</p>
+<p><strong>Umfang.</strong> Dies ist eine Prüfung der zentralen
+Vorhersagen des Schreibmodells und ausgewählter Gegenhypothesen. Keine
+vollständige Wiederholung aller 154 Erkundungsrunden, kein neuer
+Bildabgleich an den Originalscans und kein Gesamtvergleich sämtlicher
+publizierter Modelle. Keine belastbare Prozentangabe zur
+Inhaltslosigkeit. Die Daten erlauben auch keinen Schluss auf die Absicht
+des Schreibers.</p>
+<h1 id="bild-und-absatz-in-beinecke-ms-408">Bild und Absatz in Beinecke
+MS 408</h1>
+<p><strong>Arbeitshypothese.</strong> Der Schreiber könnte in kurzen
+Einträgen gearbeitet haben. Dabei könnte eine eben geschriebene Zeile
+die nächste beeinflusst haben, bis ein neuer Eintrag begann. Das ist mit
+inhaltlich verbundenen Sätzen ebenso vereinbar wie mit einem visuellen
+Rückgriff auf das unmittelbar Geschriebene. Ein anhaltender Wortschatz
+über mehrere Zeilen wäre für die These eines gemeinsamen Themas
+interessanter.</p>
+<h2 id="bildvergleich">Bildvergleich</h2>
+<p><a
+href="https://collections.library.yale.edu/catalog/2002046">Digitalisat
+und Metadaten von Yale</a>. Gesichtet wurden die 45 Pflanzenseiten f1v
+bis f24v ohne das fehlende Blatt 12 sowie f103r, f104v, f105r, f112r und
+f116r in verkleinerten Ansichten. Keine vollständige paläografische
+Lesung. Bildmerkmale vor der Berechnung in merkmale.txt eingetragen.
+Blau steht für auffällige blaue obere Pflanzenteile, Feinwurzel für ein
+Bündel dünner Wurzelstriche, Rosette für eine kompakte, zentral
+organisierte Blattmasse. Die Einteilung ist subjektiv, keine botanische
+Artbestimmung. Die Bilder erlauben keine sichere Unterscheidung von
+Pigment, Verblassung und Durchscheinen. Es gab keinen zweiten
+Beurteiler.</p>
+<p>Frage für je eine zurückgehaltene Lage aus A, B, C bei Currier A und
+Hand 1. Ähnelt der Wortschatz einer Seite den Seiten mit dem
+betreffenden Merkmal in den anderen beiden Lagen stärker als denen ohne?
+Logarithmische Häufigkeiten, inverse Seitenhäufigkeit aus allen 45
+Seiten ohne Bildetiketten, Kosinusähnlichkeit. Rangvergleich der
+Differenz beider Ähnlichkeitsmittel, AUC über drei Lagen gleich
+gewichtet. 0,5 entspricht zufälliger Rangfolge. Einseitige Tests mit
+9.999 Mischungen der Bildmerkmale innerhalb jeder Lage.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Merkmal</th>
+<th style="text-align: right;">ZL3b AUC</th>
+<th style="text-align: right;">p</th>
+<th style="text-align: right;">Takahashi AUC</th>
+<th style="text-align: right;">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Blau</td>
+<td style="text-align: right;">0,454</td>
+<td style="text-align: right;">0,636</td>
+<td style="text-align: right;">0,501</td>
+<td style="text-align: right;">0,495</td>
+</tr>
+<tr class="even">
+<td>Feine Wurzeln</td>
+<td style="text-align: right;">0,632</td>
+<td style="text-align: right;">0,205</td>
+<td style="text-align: right;">0,633</td>
+<td style="text-align: right;">0,203</td>
+</tr>
+<tr class="odd">
+<td>Rosette</td>
+<td style="text-align: right;">0,537</td>
+<td style="text-align: right;">0,431</td>
+<td style="text-align: right;">0,470</td>
+<td style="text-align: right;">0,563</td>
+</tr>
+</tbody>
+</table>
+<p>Kein überzeugender übertragbarer Zusammenhang. Der Wurzelbefund ist
+höchstens ein Kandidat für neue Bilder. Die Umschriften beziehen sich
+auf dieselben Seiten. Beide sind deshalb keine unabhängigen
+Bestätigungen. Ein Kräuterbuch kann Anwendungen statt sichtbarer
+Merkmale beschreiben. Dieser Test prüft keine konkreten
+Pflanzennamen.</p>
+<h2 id="startformen-in-den-mit-is-bezeichneten-abschnitten">Startformen
+in den mit I=S bezeichneten Abschnitten</h2>
+<p>25 Seiten, f58r/v und 23 Seiten von f103r bis f116r, 292
+Absatzgruppen nach ZL3b einschließlich möglicher Seitenfortsetzungen.
+Keine Gleichsetzung jedes Absatzes mit einem Stern. <a
+href="https://collections.library.yale.edu/iiif/2/1006254/full/1500,/0/default.jpg">f103r
+im Original</a>. In den Zeilen 1 und 52 steht als erste Form jeweils EVA
+pchedal. Die Absätze 1 und 18 haben nach Entfernung des Anfangs die
+Formen chedy, loty, qokedy, qokeey und shdy gemeinsam. EVA ist eine
+Umschrift ohne gesicherten Lautwert.</p>
+<p>Für Absätze ab vier erhaltenen Tokens wurden die ersten Formen
+ausgeschlossen und der Schnitt der restlichen Wortmengen durch die
+geometrisch gemittelte Mengengröße geteilt. Nur zehn Absatzpaare
+derselben Seite beginnen gleich. Mittlere Ähnlichkeit 0,100 gegenüber
+0,087 bei zufällig auf derselben Seite verteilten Anfängen (9.999
+Permutationen, p=0,233). Bei getrennten unsicheren Leerstellen 14 Paare
+und p=0,216. Zu wenig für eine Lesung als Titel. Als grobe Gegenprobe
+liefern die fünf lateinischen Apicius-Dateien bei langen Textzeilen als
+Einträgen 0,318 gegenüber 0,180. Andere Segmentierung, Sprache und
+Gruppengröße verhindern einen direkten Größenvergleich.</p>
+<h2 id="wo-das-signal-sitzt">Wo das Signal sitzt</h2>
+<p>Nach Weglassen des ersten und letzten Tokens jeder Zeile und mit
+mindestens zwei verbleibenden Tokens wurde für jedes Zeilenpaar der
+Anteil identischer Kombinationen unter allen möglichen Paarungen der
+beiden Zeilen berechnet. Pro Seite und Bedingung wurde zuerst gemittelt,
+anschließend über Seiten. Die Zeilen stammen aus der ZL-P-Umschrift. Es
+handelt sich um wiederkehrende Schreibformen, keine zugewiesenen
+Bedeutungen.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Zeilenabstand</th>
+<th style="text-align: right;">gleicher Absatz</th>
+<th style="text-align: right;">verschiedene Absätze</th>
+<th style="text-align: right;">Seiten mit höherem Wert im Absatz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">0,736 %</td>
+<td style="text-align: right;">0,431 %</td>
+<td style="text-align: right;">22 von 25</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: right;">0,718 %</td>
+<td style="text-align: right;">0,626 %</td>
+<td style="text-align: right;">14 von 25</td>
+</tr>
+<tr class="odd">
+<td>1, unsichere Stellen getrennt</td>
+<td style="text-align: right;">0,806 %</td>
+<td style="text-align: right;">0,596 %</td>
+<td style="text-align: right;">19 von 25</td>
+</tr>
+<tr class="even">
+<td>2, unsichere Stellen getrennt</td>
+<td style="text-align: right;">0,778 %</td>
+<td style="text-align: right;">0,677 %</td>
+<td style="text-align: right;">15 von 25</td>
+</tr>
+</tbody>
+</table>
+<p>Eine zweite Auswertung vergleicht dieselbe mittlere Zeile mit der
+gleich weit entfernten Zeile davor und danach, wenn genau eine der
+beiden im selben Absatz steht. Mit normierter Mengenüberschneidung
+beträgt der mittlere Vorteil bei Abstand eins 0,0209 (Seitenbootstrap 95
+% von 0,0081 bis 0,0323), bei Abstand zwei −0,0018 (−0,0106 bis 0,0080).
+Werden nur die ersten drei inneren Tokens jeder ausreichend langen Zeile
+verglichen, bleiben bei Abstand eins nur 12 von 25 Seiten mit positivem
+Unterschied. Das verändert Position, Auswahl und Teststärke zugleich.
+Absatzschlusszeilen sind häufig kurz. Eine reine Themenwirkung lässt
+sich nicht isolieren. Kein Beleg für Inhaltslosigkeit.</p>
+<h2 id="wie-sich-die-hypothese-schärfen-lässt">Wie sich die Hypothese
+schärfen lässt</h2>
+<p>Eine unabhängige Bildannotation sollte konkrete wiederkehrende
+Gegenstände und ihre räumlich zugehörigen Beschriftungen erfassen, bevor
+jemand die Texte prüft. Für Absätze wären gleich lange, positionsgleiche
+Ausschnitte in vergleichbaren historischen Rezeptbüchern mit echten
+Zeilenumbrüchen und in menschlichem Pseudotext die geeignete
+Vergleichsgruppe. Entscheidend wäre ein über die unmittelbare
+Nachbarschaft hinausreichender Bezug, der auch bei kontrollierter
+Zeilenlänge und wechselnder Hand wiederkehrt. Ein isoliert passender
+Name genügt dafür nicht.</p>
+<h2 id="nachrechnung">Nachrechnung</h2>
+<p>Python 3 und NumPy. In diesem Ordner mit dem entpackten Prüfpaket im
+Nachbarordner ausführen. Für die zusätzliche lateinische Gegenprobe
+dient das Repository cltk/lat_text_latin_library auf Stand
+76229acaf02efd1964ac32009408a90b6f279758. Die übrigen Skripte benötigen
+nur das Prüfpaket. Die Bildkennungen stehen in yale.json, die
+Bildmerkmale in merkmale.txt. fetch.py lädt die Pflanzenansichten. Die
+Übergabe enthält keine Scans.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">P</span><span class="op">=</span>../Voynich_Pruefpaket/03_Skriptpaket</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">OPENBLAS_NUM_THREADS</span><span class="op">=</span>1 <span class="ex">python</span> bilder.py <span class="st">&quot;</span><span class="va">$P</span><span class="st">&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> eintraege.py <span class="st">&quot;</span><span class="va">$P</span><span class="st">&quot;</span> /pfad/zu/lat_text_latin_library</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> kontrolle.py <span class="st">&quot;</span><span class="va">$P</span><span class="st">&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> rate.py <span class="st">&quot;</span><span class="va">$P</span><span class="st">&quot;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> drei.py <span class="st">&quot;</span><span class="va">$P</span><span class="st">&quot;</span></span></code></pre></div>
+<p>Die maßgeblichen Permutationswerte für Absatzanfänge liefert
+kontrolle.py. eintraege.py enthält zusätzlich eine vereinfachte
+Zufallsziehung und den Seitenbootstrap. Dessen vier Spalten sind Abstand
+1 und 2 mit allen Tokens, dann Abstand 1 und 2 ohne Randtokens. Die
+Untersuchungen sind explorativ und nicht für Mehrfachtests
+korrigiert.</p>
+<h1 id="sieben-spiegel-im-voynich-manuskript">Sieben Spiegel im
+Voynich-Manuskript</h1>
+<h2
+id="wie-eine-italienische-genealogie-die-deutung-einer-voynich-statistik-verändert">Wie
+eine italienische Genealogie die Deutung einer Voynich-Statistik
+verändert</h2>
+<p><strong>Forschungsnotiz zu Beinecke MS 408.</strong> Der auffälligste
+Befund ist die geringe Abnahme direkter Wiederholungen im Vergleich zu
+kurzen Abständen. Das unterscheidet den Text von vielen
+Vergleichsquellen. Es gibt jedoch lesbare Texte mit einem ähnlichen oder
+stärkeren Effekt. Alle Tests sind explorativ. Ein Prioritätsanspruch
+wird nicht erhoben.</p>
+<h3 id="1--das-gegenbeispiel">1 · Das Gegenbeispiel</h3>
+<p>Unter 1.780 Abschnitten von 3.000 Formen aus 55 längeren Texten des
+Vergleichskorpus weisen nur vier mindestens so viele direkte
+Wiederholungen auf, wie nach den Abständen zwei bis fünf zu erwarten
+wäre. Zwei stehen im Sanskrit-Mahabharata, einer im Neuen Testament auf
+Swahili und einer gleich am Anfang des italienischen Neuen Testaments.
+Dort lautet die normalisierte Folge auszugsweise</p>
+<blockquote>
+<p>… Abramo generò Isacco Isacco generò Giacobbe Giacobbe generò Giuda
+…</p>
+</blockquote>
+<p>Ein Vater zeugt einen Sohn. Der Sohn wird im nächsten Satz zum Vater.
+Das Satzzeichen verschwindet beim Zählen und die Bedeutung erzeugt
+gerade die Verdopplung. Von 34 direkt doppelt vorkommenden Paaren mit
+beidseitigem Kontext im ersten 3.000er-Abschnitt stehen 30 zwischen
+zweimal „generò“. Im Rest der italienischen Datei gibt es 53
+vergleichbare Doppelungen und keine einzige mit zwei gleichen, vom
+Doppelwort verschiedenen Rahmenwörtern. Diese Zählung verwendet den
+fortlaufenden Text, auch über die Rechenblockgrenzen.</p>
+<p>Gibt es im Manuskript Rahmen des Typs A B B A, wobei A und B
+verschieden sind? In den ausdrücklich A oder B zugeordneten
+ZL3b-Absatzzeilen gibt es sieben. Jede hat eine andere äußere Form.</p>
+<table>
+<thead>
+<tr class="header">
+<th>ZL-Zeile mit Yale-Link</th>
+<th>Currier</th>
+<th>Umschrift</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a
+href="https://collections.library.yale.edu/iiif/2/1006122/full/1500,/0/default.jpg">f25r.5</a></td>
+<td>A</td>
+<td>cthain daiin daiin cthain</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://collections.library.yale.edu/iiif/2/1006156/full/1500,/0/default.jpg">f42r.21</a></td>
+<td>A</td>
+<td>shol chol chol shol</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://collections.library.yale.edu/iiif/2/1037112/full/1500,/0/default.jpg">f88r.27</a></td>
+<td>A</td>
+<td>chol qokol qokol chol</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://collections.library.yale.edu/iiif/2/1006249/full/2000,/0/default.jpg">f101r.4</a></td>
+<td>A</td>
+<td>dairin okeey okeey dairin</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://collections.library.yale.edu/iiif/2/1006208/full/1500,/0/default.jpg">f75r.38</a></td>
+<td>B</td>
+<td>qokeedy qokedy qokedy qokeedy</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://collections.library.yale.edu/iiif/2/1006210/full/1500,/0/default.jpg">f76r.29</a></td>
+<td>B</td>
+<td>qokar shedy shedy qokar</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://collections.library.yale.edu/iiif/2/1006218/full/1500,/0/default.jpg">f80r.42</a></td>
+<td>B</td>
+<td>checthy qokain qokain checthy</td>
+</tr>
+</tbody>
+</table>
+<p>Die Links dienen der Kontrolle am Scan. Die Lesungen stammen aus den
+Umschriften. Im Takahashi-Datensatz bestätigen sich sechs Folgen auf
+denselben Seiten. f101r fehlt als Treffer, dafür erscheint f28r mit shor
+cthol cthol shor. Beide Umschriften betreffen dasselbe Manuskript. Die
+sieben ZL-Treffer bleiben bei getrennter oder verbundener Behandlung
+unsicherer Leerzeichen und bei Platzhaltern für unklare Formen erhalten.
+Im strengen ZL-Test finden sich ferner einmal ABAB und einmal AABB.
+Takahashi hat dagegen fünf ABAB, weshalb ich keinen festen Vorrang der
+Spiegelform behaupte.</p>
+<h3 id="2--wie-viel-bleibt-nach-den-kontrollen">2 · Wie viel bleibt nach
+den Kontrollen?</h3>
+<p>Zufallsversuche mit dem vorhandenen Wortmaterial jeder Zeile. Unklare
+Formen erhalten jeweils eigene Platzhalter. Für jede Variante wurde
+gezählt, wie häufig mindestens sieben ABBA-Muster entstehen. Die
+Zeilenmischung verwendet 49.999 Läufe, die weiteren Varianten je 19.999.
+Bei der letzten Variante können zusätzlich neue Doppelungen
+entstehen.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Bei der Mischung erhalten</th>
+<th style="text-align: right;">Mittlere Zahl</th>
+<th style="text-align: right;">Anteil mit mindestens sieben,
+Plus-eins-Korrektur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nur Wortvorrat je Zeile</td>
+<td style="text-align: right;">1,42</td>
+<td style="text-align: right;">0,04 %</td>
+</tr>
+<tr class="even">
+<td>Zusätzlich erstes und letztes Token</td>
+<td style="text-align: right;">2,66</td>
+<td style="text-align: right;">1,06 %</td>
+</tr>
+<tr class="odd">
+<td>Gleiche aufeinanderfolgende Formen als bewegliche Blöcke</td>
+<td style="text-align: right;">1,32</td>
+<td style="text-align: right;">0,03 %</td>
+</tr>
+<tr class="even">
+<td>Erster und letzter Block fest, übrige Blöcke beweglich</td>
+<td style="text-align: right;">2,16</td>
+<td style="text-align: right;">0,19 %</td>
+</tr>
+<tr class="odd">
+<td>Randtokens und alle bereits doppelt stehenden Formen an ihrer
+Originalposition</td>
+<td style="text-align: right;">4,18</td>
+<td style="text-align: right;">8,33 %</td>
+</tr>
+</tbody>
+</table>
+<p>Ein freies Mischen zerstört auch die Lage der Doppelungen. Wenn genau
+diese schon bekannt ist, liefern die äußeren Formen wesentlich weniger
+zusätzliche Evidenz. Der frei gemischte Effekt konzentriert sich in A (4
+gegenüber 0,32), für B allein sind 3 gegenüber 1,10 weniger auffällig.
+Es wurden viele Muster und Varianten betrachtet. Die Anteile sind weder
+korrigierte Entdeckungswahrscheinlichkeiten noch Wahrscheinlichkeiten
+für Sprachinhalt. Das Material zeigt keinen festen Rahmen wie das
+italienische „generò“. Das widerlegt keine anderen Formen von
+Struktur.</p>
+<h3 id="3--wie-stark-meiden-texte-die-direkte-wiederholung">3 · Wie
+stark meiden Texte die direkte Wiederholung?</h3>
+<p>Ein Token ist eine nach den Regeln der jeweiligen Quelle abgetrennte
+Form. Gemessen wird in vollständigen 60er-Blöcken für jeden Abstand d
+der Anteil gleicher Paare unter den 60−d möglichen Paaren. Der Kennwert
+Δ ist der Prozentwert für d=1 abzüglich des Mittels für d=2,3,4,5.
+Negative Werte bedeuten seltenere unmittelbare Wiederholungen. Jedes
+Ergebnis ist eine Differenz in Prozentpunkten. Für MS 408 werden nur
+vollständige Blöcke je Seite verwendet. Seitenreste unter 60 gehen
+verloren. Innerhalb der Seite werden Zeilengrenzen überquert. Bei
+längeren Ausschnitten werden die Blockwerte je Quelle in Reihenfolge
+gemittelt, ohne zusätzliche Paare über Blockgrenzen. Die Analyse misst
+somit keine durchgehenden 6.000er-Fenster.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Quelle</th>
+<th style="text-align: right;">60er-Blöcke</th>
+<th style="text-align: right;">Δ, alle Blöcke gleich gewichtet</th>
+<th style="text-align: right;">95-%-Intervall aus 10.000
+Seiten-Bootstraps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ZL3b A</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">−0,048</td>
+<td style="text-align: right;">−0,277 bis +0,186</td>
+</tr>
+<tr class="even">
+<td>ZL3b B</td>
+<td style="text-align: right;">305</td>
+<td style="text-align: right;">+0,006</td>
+<td style="text-align: right;">−0,130 bis +0,150</td>
+</tr>
+<tr class="odd">
+<td>Takahashi A</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">−0,004</td>
+<td style="text-align: right;">−0,223 bis +0,218</td>
+</tr>
+<tr class="even">
+<td>Takahashi B</td>
+<td style="text-align: right;">346</td>
+<td style="text-align: right;">−0,099</td>
+<td style="text-align: right;">−0,248 bis +0,054</td>
+</tr>
+</tbody>
+</table>
+<p>In den <a
+href="https://github.com/danielgaskell/voynich">Vergleichsdaten von
+Gaskell und Bowern</a> haben alle 71 bedeutungstragenden Dateien
+negative Gesamtwerte. Im Mittel liegen die 29 historischen bei −1,31,
+die 27 modernen bei −1,09 und die 15 konstruierten Sprachtexte bei
+−1,80. 13 von 38 menschlichen Fantasietexten liegen bei null oder
+darüber. Die Gruppen enthalten verschiedene Fassungen derselben Werke.
+Es handelt sich nicht um unabhängige Sprachen.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Umfang in Formen</th>
+<th style="text-align: right;">Geeignete bedeutungstragende Dateien</th>
+<th style="text-align: right;">Ausschnitte mit Δ ≥ 0</th>
+<th style="text-align: right;">Zum Vergleich, ZL A und B gemeinsam</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">18.351 von 90.746</td>
+<td style="text-align: right;">208 von 418</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">97 von 9.042</td>
+<td style="text-align: right;">18 von 41</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3.000</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">4 von 1.780</td>
+<td style="text-align: right;">4 von 8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6.000</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">0 von 874</td>
+<td style="text-align: right;">2 von 4</td>
+</tr>
+</tbody>
+</table>
+<p>Bei kurzen Ausschnitten bedeutet null oft, dass überhaupt keine
+Wiederholung vorkam. Lange Quellen liefern mehr Ausschnitte. Pro Quelle
+und anschließend über Dateien gemittelt sind bei 60 Formen rund 18,3 %
+statt 20,2 % der Vergleichsausschnitte nichtnegativ. Große Ausschnitte
+schließen kurze Texte systematisch aus. Kein einzelner menschlicher
+Fantasietext reicht für die 600er-Auswertung. Keine Tabelle liefert eine
+Trefferquote zur Erkennung von Pseudotext. Die Grenze null war ein
+anschaulicher Richtungsvergleich. Werte knapp beiderseits davon sind
+praktisch ähnlich. Die grafische Datei enthält zusätzliche Vergleiche
+und beide Umschriften.</p>
+<h3 id="4--wie-sich-ein-ergebnis-umkehren-lässt">4 · Wie sich ein
+Ergebnis umkehren lässt</h3>
+<p>Im <a
+href="https://github.com/christos-c/bible-corpus">Bibelkorpus</a> wurden
+zusätzlich 108 Dateien geprüft, bis zu 3.000 XML-Segmente und höchstens
+24.000 Formen pro Datei. Bei Bindestrichen als Trenner fällt Indonesisch
+mit +1,008 auf. Werden Bindestriche vor dem Zählen entfernt, ergibt sich
+−0,961. Auch die Gesamtdatei zeigt die Umkehr (+1,304 gegenüber −0,976).
+Indonesische Reduplikationen wie anak-anak erklären, warum eine solche
+Entscheidung sprachlich entscheidend sein kann. Die Textmenge in Zeichen
+variiert bei fester Tokenzahl. Für Sprachen ohne verlässliche
+Leerzeichengrenzen ist diese Zählung besonders problematisch. Das
+Verfahren prüft formale Folgen ohne sprachspezifische Segmentierung.</p>
+<p>Für ZL B verschiebt sich Δ bei getrennter Lesung unsicherer
+Leerstellen von +0,006 auf −0,125. Werden pro Zeile nur Startpositionen
+mit fünf möglichen Nachfolgern betrachtet, erhält man −0,063 bei
+Zusammenziehen und −0,196 bei Trennen (95-%-Seitenintervall −0,394 bis
+−0,007). Die Behauptung, es gebe überhaupt keine Vermeidung, wäre zu
+stark. Die explorativ auffällige Häufung bei geraden Abständen in B ist
+in A und bei strengem Ausschluss unklarer Zeilen inkonsistent.</p>
+<h3 id="5--was-bleibt-von-der-absatzhypothese">5 · Was bleibt von der
+Absatzhypothese?</h3>
+<p>Für 25 Seiten der Kategorie S wurden Paare direkt benachbarter Zeilen
+verglichen. Nach Weglassen beider Randtokens wurden die letzten fünf
+verbleibenden Formen der einen mit den ersten fünf der nächsten Zeile
+über alle 25 Kombinationen verglichen. Nur ausreichend lange Zeilen
+zählen. Pro Seite wurde der Mittelwert über Absatzgrenzen vom Mittelwert
+innerhalb abgezogen. Für 24 geeignete Seiten beträgt der Vorteil +0,34
+Prozentpunkte (Seitenbootstrap +0,06 bis +0,62). Die Variante mit
+getrennten unsicheren Stellen ergibt +0,35 Punkte. Mit drei statt fünf
+Formen schließt das Intervall null ein. Die Auswahl der Zeilen ändert
+sich dabei ebenfalls.</p>
+<p>Die Vergleichsprobe mit <a
+href="https://github.com/cltk/lat_text_latin_library/blob/master/cato/cato.agri.txt">Catos
+De agri cultura</a> ergibt bei fünf Formen +0,87 Punkte, für Apicius
++0,65. Die lateinischen Abschnitte wurden in künstliche Zehnerzeilen und
+Zwölfergruppen von Einträgen geteilt. Die ursprünglichen historischen
+Zeilenumbrüche sind hier nicht kontrolliert. Für Apicius dienten längere
+Quellzeilen als Näherung für Einträge. Catos Abschnitte folgen Nummern.
+Diese Kontrollen zeigen, dass lesbare Texte einen solchen Effekt haben
+können.</p>
+<p>Ein zweiter Test vergleicht die letzten fünf Formen eines Eintrags
+mit dessen eigenen ersten fünf und mit den ersten fünf des nächsten
+Eintrags. Beide Einträge müssen mindestens zehn Formen haben. Für ZL
+ergibt sich −0,015 Punkte (−0,182 bis +0,143). Das ist kein Hinweis auf
+einen dauerhaften Bezug zwischen Anfang und Schluss. Die
+unterschiedlichen Abstände, kleinen Stichproben und die Möglichkeit
+eines Themenwechsels begrenzen den Test.</p>
+<h3 id="schluss-für-die-veröffentlichung">Schluss für die
+Veröffentlichung</h3>
+<blockquote>
+<p>Die untersuchten Voynich-Umschriften zeigen im Vergleich zu den
+meisten Kontrolltexten eine geringe Abnahme identischer Formen in
+unmittelbarer Nachbarschaft. Stärke und teilweise auch Richtung des
+Effekts hängen von der Segmentierung ab. Ein kleiner Teil der
+Doppelungen steht in symmetrischen Viererfolgen. Deren Häufigkeit lässt
+sich unter Berücksichtigung der Position von Doppelungen und
+Zeilenrändern wesentlich besser erklären als durch eine freie Mischung.
+Keiner dieser Befunde entscheidet, ob semantischer Inhalt vorliegt.</p>
+</blockquote>
+<p>Eine starke nächste Gegenprobe wäre ein vorab festgelegter Vergleich
+mit diplomatisch transkribierten, unabhängig segmentierten Handschriften
+mit echten Zeilenumbrüchen und längeren menschlichen Fantasietexten. Die
+bestehenden Ergebnisse sind statistische Beschreibungen. Es wurde keine
+Lesung gewonnen.</p>
+</body>
+</html>

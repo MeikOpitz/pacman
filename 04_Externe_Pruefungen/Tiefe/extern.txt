@@ -1,0 +1,16 @@
+join 108         name  mod     n  value      a      b      c      d
+        Thai join 10174 -0.114 -0.127    NaN    NaN    NaN
+    Japanese join 12178 -0.135 -0.113 -0.154    NaN    NaN
+     Zulu-NT join 24000 -0.280 -0.000 -0.483 -0.349 -0.289
+     Turkish join 24000 -0.296 -0.327 -0.283 -0.325 -0.251
+ Aguaruna-NT join 24000 -0.361 -0.423 -0.342 -0.337 -0.343
+Tachelhit-NT join 24000 -0.429 -0.079 -0.364 -0.323 -0.949
+     Marathi join 24000 -0.437 -0.680 -0.290 -0.333 -0.445
+split 108        name   mod     n  value      a      b      c      d
+ Indonesian split 24000  1.008  1.358  0.878  0.616  1.179
+       Thai split 10206 -0.122 -0.127    NaN    NaN    NaN
+   Japanese split 12178 -0.135 -0.113 -0.154    NaN    NaN
+    Turkish split 24000 -0.303 -0.314 -0.301 -0.307 -0.291
+Aguaruna-NT split 24000 -0.361 -0.423 -0.342 -0.337 -0.343
+    Zulu-NT split 24000 -0.416 -0.463 -0.563 -0.304 -0.334
+    Marathi split 24000 -0.435 -0.676 -0.299 -0.334 -0.432

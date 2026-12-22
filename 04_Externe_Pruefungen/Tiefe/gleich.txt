@@ -1,0 +1,30 @@
+group
+Conlangs      15
+Historical    29
+Modern        27
+Test           5
+dtype: int64
+             blocks   same   near  same2  near2  same10  near10  same20  near20     ds     dn
+group                                                                                        
+Conlangs     78.067  0.250  2.282  2.068  3.356   2.541   3.431   2.403   3.245 -1.818 -1.073
+Historical  102.172  0.195  1.317  1.592  1.955   1.698   1.880   1.647   1.927 -1.397 -0.638
+Modern       90.000  0.228  1.287  1.276  2.206   1.623   2.187   1.452   2.145 -1.048 -0.919
+Test        118.600  0.771  2.914  0.840  2.568   0.888   2.357   0.763   2.280 -0.069  0.346
+         name group  blocks   same   near  same2  near2  same10  near10  same20  near20     ds     dn
+71  Gibberish  Test     120  0.579  1.540  0.827  1.444   1.067   1.267   1.062   1.104 -0.248  0.095
+72        ZLA  Test     113  0.720  2.775  0.768  2.232   0.673   2.018   0.398   2.190 -0.048  0.543
+73       TakA  Test     120  0.876  3.898  0.881  3.115   0.900   2.817   0.771   2.542 -0.006  0.783
+74        ZLB  Test     120  0.819  2.966  0.791  2.880   0.800   2.617   0.667   2.792  0.028  0.087
+75       TakB  Test     120  0.862  3.390  0.934  3.168   1.000   3.067   0.917   2.771 -0.072  0.222
+ds                                            name  blocks        ds
+     Modern - Hebrew - Technical - Voynich Wiki      23 -0.141783
+    Modern - Russian - Technical - Voynich Wiki      97 -0.339831
+     Modern - Arabic - Technical - Voynich Wiki      34 -0.361669
+Modern - Turkish - Technical - Middle Ages Wiki      53 -0.405986
+               Modern - Swahili - Literary - NT     120 -0.452935
+dn                                                      name  blocks       dn
+Conlangs - Klingon - Technical - Proxima Centauri B Wikia      12 0.794838
+  Conlangs - Neo-Quenya - Technical - Europe-Taipei Wikia      15 0.551987
+               Modern - Yoruba - Technical - Jupiter Wiki      53 0.369095
+       Historical - English - Technical - Secreta Alberti     120 0.279979
+                Conlangs - Klingon - Literary - NT - Mark     120 0.228615
